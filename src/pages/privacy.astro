@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { email } from '../data/services';
+---
+<Layout title="Privacy" description="How Voxel North handles your project enquiry and website visit." cta={false}>
+  <PageIntro label="Voxel North" heading="Privacy" intro="Here’s how I handle your information when you visit this site or get in touch." />
+  <article class="mx-auto w-[88%] max-w-3xl space-y-5 py-16 text-lg leading-relaxed [&_h2]:mt-9 [&_h2]:text-2xl [&_h2]:font-semibold">
+    <h2>Project enquiries</h2>
+    <p>I use your name, email address and project details to respond to your request, prepare a quote and discuss the work. Enquiries go to my business inbox. Please leave passwords, payment details and customer records out of your message.</p>
+    <h2>Hosting and spam prevention</h2>
+    <p>Cloudflare hosts the site and processes technical information such as your IP address and browser information. When online delivery is enabled, Cloudflare Turnstile checks submissions for spam and Cloudflare Email Service delivers your message. I use the service category to count successful enquiries.</p>
+    {import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN && <p>I use Cloudflare Web Analytics to understand page visits and site performance. Form responses are excluded from these analytics.</p>}
+    <h2>Questions or changes</h2>
+    <p>To ask about your enquiry or request a correction or deletion, <a class="link" href={email ? 'mailto:' + email : '/contact'}>get in touch with Voxel North</a>.</p>
+  </article>
+</Layout>

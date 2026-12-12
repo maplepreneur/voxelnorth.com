@@ -1,0 +1,16 @@
+---
+import Label from './Label.astro';
+import Workflow from './Workflow.vue';
+import { pagePath } from '../data/routes';
+---
+<section data-theme="carbon" class="bg-base-100 text-base-content">
+  <div class="mx-auto grid w-[88%] max-w-studio items-center gap-10 py-16 lg:grid-cols-2 lg:gap-24 lg:py-22">
+    <div>
+      <Label>Automation in action</Label>
+      <h2 class="mt-5 text-4xl leading-[1.1] font-semibold tracking-tight lg:text-5xl">From quote request to follow-up.</h2>
+      <p class="mt-5 text-lg text-base-content/75">See how one form submission can update your sales pipeline, notify your team and put a reminder on the calendar.</p>
+      {pagePath(Astro.url) === '/' && <a class="link mt-6 inline-block font-semibold text-primary underline-offset-5" href="/business-automation">Explore business automation</a>}
+    </div>
+    <Workflow client:visible />
+  </div>
+</section>

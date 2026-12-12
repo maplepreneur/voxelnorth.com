@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Packages from '../components/Packages.astro';
+import { services } from '../data/services';
+---
+<Layout title="Web Design, Shopify and Maintenance Pricing" description="Compare Webflow, Shopify and monthly support packages in Canadian dollars. Get a custom quote for a workflow automation in York Region.">
+  <PageIntro label="Pricing" heading="What will your project cost?" intro="All prices are in Canadian dollars. Website and store prices are starting points. I’ll confirm the scope and cost with you before work begins.">
+    {services.map(service => <a class="link py-2 underline-offset-6 hover:text-primary" href={'#' + service.slug}>{service.name}</a>)}
+  </PageIntro>
+  {services.map(service => <Packages service={service} overview />)}
+</Layout>

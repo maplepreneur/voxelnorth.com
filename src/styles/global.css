@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@fontsource-variable/saira";
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+@theme {
+  --font-sans: "Saira Variable", Arial, sans-serif;
+  --container-studio: 78rem;
+}
+
+@plugin "daisyui/theme" {
+  name: "paper";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f7f6f4;
+  --color-base-300: #ddd9d5;
+  --color-base-content: #1e1b19;
+  --color-primary: #f57f20;
+  --color-primary-content: #1e1b19;
+  --color-secondary: #a34307;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ffad67;
+  --color-accent-content: #1e1b19;
+  --color-neutral: #131211;
+  --color-neutral-content: #ffffff;
+  --color-info: #205778;
+  --color-info-content: #ffffff;
+  --color-success: #216541;
+  --color-success-content: #ffffff;
+  --color-warning: #ffb636;
+  --color-warning-content: #1e1b19;
+  --color-error: #a4261d;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "carbon";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #1e1b19;
+  --color-base-200: #282523;
+  --color-base-300: #46413e;
+  --color-base-content: #ffffff;
+  --color-primary: #f57f20;
+  --color-primary-content: #1e1b19;
+  --color-secondary: #ff9847;
+  --color-secondary-content: #1e1b19;
+  --color-accent: #ffad67;
+  --color-accent-content: #1e1b19;
+  --color-neutral: #131211;
+  --color-neutral-content: #ffffff;
+  --color-info: #205778;
+  --color-info-content: #ffffff;
+  --color-success: #216541;
+  --color-success-content: #ffffff;
+  --color-warning: #ffb636;
+  --color-warning-content: #1e1b19;
+  --color-error: #a4261d;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

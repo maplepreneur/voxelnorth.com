@@ -1,0 +1,15 @@
+---
+import Backdrop from './Backdrop.astro';
+import Label from './Label.astro';
+interface Props { label: string; heading: string; intro: string }
+const { label, heading, intro } = Astro.props;
+---
+<section data-theme="carbon" class="relative isolate bg-neutral text-neutral-content">
+  <Backdrop />
+  <div class="relative mx-auto w-[88%] max-w-studio py-14 md:py-21">
+    <div class="text-primary"><Label>{label}</Label></div>
+    <h1 class="mt-6 max-w-4xl text-4xl leading-[1.09] font-semibold tracking-[-.04em] text-balance sm:text-5xl lg:text-7xl">{heading}</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-base-content/80 md:text-xl">{intro}</p>
+    {Astro.slots.has('default') && <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"><slot /></div>}
+  </div>
+</section>

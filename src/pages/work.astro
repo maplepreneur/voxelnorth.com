@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Label from '../components/Label.astro';
+import BrandPhotos from '../components/BrandPhotos.astro';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+const projects = await getCollection('work');
+---
+<Layout title="Web and Shopify Development Work" description="Explore my experience developing websites and custom Shopify stores as a subcontractor with the Urroz team.">
+  <PageIntro label="Selected work" heading="Building for independent businesses." intro="My experience spans agency partnerships, custom Shopify builds and the daily work of running an online store." />
+  {projects.map(async project => {
+    const { Content } = await render(project);
+    const { title, role, summary, url, testimonial } = project.data;
+    return (
+      <article class="mx-auto grid w-[88%] max-w-studio gap-9 py-16 md:grid-cols-[2fr_3fr] lg:py-25">
+        <div>
+          <Label>{role}</Label>
+          <h2 class="mt-5 text-5xl font-semibold tracking-tight">{title}</h2>
+          {url && <a class="mt-6 inline-flex items-center gap-2 font-medium hover:underline" href={url}>Visit {title} <ArrowUpRight size={18} class="text-secondary" /></a>}
+        </div>
+        <div class="space-y-6 text-lg leading-relaxed">
+          <p class="text-2xl font-medium">{summary}</p>
+          <Content />
+          {project.id === 'urroz' && <BrandPhotos />}
+          {testimonial && <blockquote class="border-l-4 border-primary pl-6">“{testimonial.quote}”<cite class="mt-2 block">{testimonial.author}</cite></blockquote>}
+        </div>
+      </article>
+    );
+  })}
+</Layout>

@@ -1,0 +1,38 @@
+---
+import Check from '@lucide/astro/icons/check';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Action from './Action.astro';
+import { type Service, enquiryLink, priceLabel } from '../data/services';
+interface Props { service: Service; overview?: boolean }
+const { service, overview } = Astro.props;
+const custom = !service.packages.length;
+---
+<section class="border-b border-base-300" id={service.slug}>
+  <div class="mx-auto w-[88%] max-w-studio py-14 lg:py-18">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{overview ? service.name : custom ? 'Custom quote' : 'Packages in CAD'}</h2>
+      {overview && <a class="inline-flex items-center gap-2 font-medium hover:underline" href={'/' + service.slug}>Explore {service.name} <ArrowRight size={18} class="text-secondary" /></a>}
+    </div>
+    {!custom && <div class:list={['mt-9 grid gap-5', service.packages.length === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2']}>
+      {service.packages.map(plan => {
+        const recommended = service.slug === 'web-design' && plan.name === 'Standard';
+        return (
+          <article class:list={['flex flex-col rounded-box border p-6 xl:p-8', recommended ? 'border-primary bg-base-200 ring-1 ring-primary' : 'border-base-300']}>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xl font-semibold">{plan.name}</h3>
+              {recommended && <span class="text-sm font-semibold text-secondary">Recommended</span>}
+            </div>
+            <p class="mt-5 text-3xl font-semibold tracking-tight">{priceLabel(service, plan)}</p>
+            <p class="mt-3 text-base-content/75">{plan.audience}</p>
+            <ul class="my-7 space-y-3 border-t border-base-300 pt-6">
+              {plan.features.map(item => <li class="flex gap-3"><Check size={18} class="mt-1 shrink-0 text-secondary" />{item}</li>)}
+            </ul>
+            <a class:list={['btn mt-auto h-12 text-base', recommended ? 'btn-primary' : 'btn-neutral']} href={enquiryLink(service, plan)}>Enquire about {plan.name}</a>
+          </article>
+        );
+      })}
+    </div>}
+    <p class="mt-6 max-w-3xl leading-relaxed text-base-content/80">{service.terms}</p>
+    {custom && <div class="mt-6"><Action href={enquiryLink(service)}>Request an automation quote</Action></div>}
+  </div>
+</section>

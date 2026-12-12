@@ -1,0 +1,52 @@
+---
+import logo from '../assets/SVG/Light/Voxel North - Logo - Horizontal - Light.svg?url';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import Action from './Action.astro';
+import { services } from '../data/services';
+import { pagePath } from '../data/routes';
+
+const links = ['Work', 'Pricing', 'About'].map(name => ({ name, slug: name.toLowerCase() }));
+const active = (slug: string) => pagePath(Astro.url) === '/' + slug ? 'page' : undefined;
+---
+<header data-theme="carbon" class="relative z-20 border-b border-base-content/12 bg-neutral text-neutral-content">
+  <nav class="navbar mx-auto w-[88%] max-w-studio px-0 py-0 h-19 lg:h-23" aria-label="Main">
+    <div class="navbar-start flex-1">
+      <a href="/" aria-label="Voxel North home"><img src={logo} alt="Voxel North" width="210" height="35" class="w-40 sm:w-48 lg:w-53" /></a>
+    </div>
+    <div class="navbar-center hidden gap-10 text-[1rem] font-medium lg:flex">
+      <details class="relative group">
+        <summary class="flex cursor-pointer items-center gap-1.5 py-3 hover:text-primary [&::-webkit-details-marker]:hidden">Services <ChevronDown size={16} class="group-open:rotate-180" /></summary>
+        <ul class="menu absolute top-full left-0 mt-2 w-65 rounded-box border border-base-300 bg-base-100 p-3 text-base shadow-xl">
+          {services.map(({name, slug}) => <li><a class="py-3 hover:text-primary" href={'/' + slug} aria-current={active(slug)}>{name}</a></li>)}
+        </ul>
+      </details>
+      {links.map(({name, slug}) => <a href={'/' + slug} aria-current={active(slug)} class="py-3 hover:text-primary aria-[current=page]:text-primary">{name}</a>)}
+    </div>
+    <div class="navbar-end flex-1 gap-4">
+      <div class="hidden sm:block"><Action small /></div>
+      <details class="relative group lg:hidden">
+        <summary aria-label="Navigation menu" class="btn btn-ghost btn-square [&::-webkit-details-marker]:hidden"><Menu class="group-open:hidden" /><X class="hidden group-open:block" /></summary>
+        <ul class="menu absolute right-0 mt-3 max-h-[75dvh] w-72 max-w-[88vw] flex-nowrap overflow-auto rounded-box border border-base-300 bg-neutral p-3 text-base shadow-2xl">
+          {[...services, ...links, { name: 'Start a project', slug: 'contact' }].map(({name, slug}) => <li><a href={'/' + slug} aria-current={active(slug)} class="py-3 hover:text-primary aria-[current=page]:text-primary">{name}</a></li>)}
+        </ul>
+      </details>
+    </div>
+  </nav>
+</header>
+<script>
+  for (const dropdown of document.querySelectorAll<HTMLDetailsElement>('header details')) {
+    function closeOutside(event: Event) {
+      if (!dropdown.contains(event.target as Node)) dropdown.open = false;
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    dropdown.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        dropdown.open = false;
+        dropdown.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

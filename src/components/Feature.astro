@@ -1,0 +1,18 @@
+---
+import { getEntry } from 'astro:content';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Label from './Label.astro';
+import BrandPhotos from './BrandPhotos.astro';
+const { data } = (await getEntry('work', 'urroz'))!;
+---
+<section class="border-y border-base-300 bg-base-200">
+  <div class="mx-auto grid w-[88%] max-w-studio items-center gap-9 py-16 md:grid-cols-2 md:py-21 lg:gap-20">
+    <div>
+      <Label>Selected work</Label>
+      <h2 class="mt-5 text-4xl font-semibold tracking-tight lg:text-5xl">Working with {data.title}</h2>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed">{data.summary} When it came time to create Voxel North’s visual identity, Urroz designed the brand you see here.</p>
+      <a class="mt-5 inline-flex items-center gap-3 font-semibold hover:underline" href="/work">About the partnership <ArrowRight size={18} class="text-secondary" /></a>
+    </div>
+    <BrandPhotos />
+  </div>
+</section>

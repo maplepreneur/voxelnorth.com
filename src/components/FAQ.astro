@@ -1,0 +1,19 @@
+---
+import Label from './Label.astro';
+interface Props { questions: [string, string][] }
+const { questions } = Astro.props;
+---
+<section class="mx-auto grid w-[88%] max-w-studio gap-9 py-18 lg:grid-cols-[2fr_3fr] lg:py-24">
+  <div>
+    <Label>FAQs</Label>
+    <h2 class="mt-5 max-w-sm text-4xl font-semibold tracking-tight lg:text-5xl">Frequently asked questions</h2>
+  </div>
+  <div class="border-t border-base-300">
+    {questions.map(([question, answer]) => (
+      <details class="collapse collapse-plus rounded-none border-b border-base-300 py-2">
+        <summary class="collapse-title pl-0 text-lg font-semibold">{question}</summary>
+        <p class="collapse-content pl-0 leading-relaxed text-base-content/80">{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

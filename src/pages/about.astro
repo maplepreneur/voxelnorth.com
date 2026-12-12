@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Label from '../components/Label.astro';
+---
+<Layout title="About Your York Region Web Developer" description="Born and raised in Markham and now living near East Gwillimbury, I build websites, stores and automations for small businesses across York Region.">
+  <PageIntro label="About Voxel North" heading="Born and raised in Markham." intro="I live in the East Gwillimbury area now. I started Voxel North to work directly with small business owners in East Gwillimbury, Newmarket, Aurora and Markham." />
+  <section class="mx-auto grid w-[88%] max-w-studio gap-9 py-16 md:grid-cols-[2fr_3fr] lg:py-24">
+    <div>
+      <Label>Independent studio</Label>
+      <h2 class="mt-5 text-4xl font-semibold tracking-tight">One point of contact.</h2>
+    </div>
+    <div class="space-y-6 text-lg leading-relaxed">
+      <p>I’m the developer you’ll speak with on the first call and the person building your site. That means we can talk through your day, find the parts that slow you down and decide what’s worth building.</p>
+      <p>In my day job as a senior security automation developer, I work on getting systems to share information reliably. For a local business, that can mean making sure every quote request reaches the right person, with a way to spot a missed handoff.</p>
+      <p>For years I’ve also worked as a subcontractor with <a href="/work" class="link underline-offset-4">the Urroz team</a>, developing websites and custom Shopify stores.</p>
+    </div>
+  </section>
+  <section class="bg-base-200">
+    <div class="mx-auto grid w-[88%] max-w-studio gap-8 py-16 md:grid-cols-[2fr_3fr]">
+      <div><Label>Built by Voxel North</Label><h2 class="mt-5 text-4xl font-semibold tracking-tight">Membase.ca</h2></div>
+      <p class="text-lg leading-relaxed">Alongside client work, I’m building my first independent software-as-a-service product, Membase. It’s currently in development.</p>
+    </div>
+  </section>
+</Layout>

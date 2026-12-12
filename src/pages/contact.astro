@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Label from '../components/Label.astro';
+import Mail from '@lucide/astro/icons/mail';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import { email } from '../data/services';
+import { budgets, interests, siteKey, sender } from '../data/enquiry';
+const online = Boolean(siteKey && email && sender);
+---
+<Layout title="Start a Project" description="Tell Voxel North about your York Region small business, website, Shopify or automation project. Request a quote directly from your developer." cta={false}>
+  <section class="mx-auto grid w-[88%] max-w-studio gap-10 py-14 md:py-22 lg:grid-cols-[2fr_3fr] lg:gap-20">
+    <div>
+      <Label>Contact</Label>
+      <h1 class="mt-6 text-5xl font-semibold tracking-[-.04em] md:text-6xl">Start a project<span class="text-secondary">.</span></h1>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-base-content/80">{email
+        ? 'Tell me a little about your business and what you want to change. I’ll follow up by email to talk through the scope, timeline and cost.'
+        : 'Online enquiries are coming soon. You can prepare a project brief here and download it to your device. Your details stay in your browser.'}</p>
+      {email && <a class="mt-7 inline-flex items-center gap-3 font-semibold hover:underline" href={'mailto:' + email}><Mail size={21} class="text-secondary" />{email}</a>}
+    </div>
+    <form method="post" action="/api/enquiry" id="enquiry" data-email={email} data-online={String(online)} class="grid min-w-0 gap-6 sm:grid-cols-2">
+      <label class="grid gap-2 font-medium">Name
+        <input class="input h-12 w-full text-base" autocomplete="name" name="name" required maxlength="100" />
+      </label>
+      <label class="grid gap-2 font-medium">Email
+        <input class="input h-12 w-full text-base" type="email" autocomplete="email" name="email" required maxlength="254" />
+      </label>
+      <label class="grid gap-2 font-medium">Business name (optional)
+        <input class="input h-12 w-full text-base" autocomplete="organization" name="business" maxlength="140" />
+      </label>
+      <label class="grid gap-2 font-medium">Website (optional)
+        <input class="input h-12 w-full text-base" inputmode="url" name="website" autocomplete="url" maxlength="350" />
+      </label>
+      <label class="grid min-w-0 gap-2 font-medium sm:col-span-2">What do you need?
+        <select class="select h-12 w-full min-w-0 text-base" name="interest" required>
+          <option value="">Choose a service</option>
+          {interests.map(option => <option value={option.value}>{option.label}</option>)}
+        </select>
+      </label>
+      <label class="grid min-w-0 gap-2 font-medium sm:col-span-2">Estimated budget (CAD)
+        <select class="select h-12 w-full min-w-0 text-base" name="budget">
+          {budgets.map(budget => <option>{budget}</option>)}
+        </select>
+      </label>
+      <label class="grid gap-2 font-medium sm:col-span-2">Tell me about your project
+        <textarea class="textarea min-h-36 w-full text-base" name="message" maxlength="4000" required placeholder="What would you like customers or your team to be able to do?"></textarea>
+      </label>
+      <div class="space-y-5 sm:col-span-2">
+        <p class="text-sm text-base-content/75">I’ll use these details to respond to your enquiry. <a class="link" href="/privacy">Privacy policy</a></p>
+        {online && <>
+          <div class="cf-turnstile" data-sitekey={siteKey} data-action="enquiry" data-size="flexible"></div>
+          <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        </>}
+        <noscript>Enable JavaScript to use this form.</noscript>
+        <button type="submit" disabled class="btn btn-primary h-13 gap-4 px-6 text-base">
+          {online ? 'Send enquiry' : email ? 'Open email draft' : 'Download project brief'} <ArrowUpRight size={19} />
+        </button>
+        <p role="status" tabindex="-1" class="font-medium text-error"></p>
+      </div>
+    </form>
+    <div id="sent" hidden tabindex="-1" class="rounded-box bg-base-200 p-10">
+      <h2 class="text-3xl font-semibold">Thanks for getting in touch.</h2>
+      <p class="mt-4">Your enquiry has been sent. I’ll reply to the email address you provided.</p>
+      <a href="/" class="btn btn-neutral mt-6">Back to home</a>
+    </div>
+  </section>
+</Layout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enquiry')!;
+  const submit = form.querySelector('button')!;
+  const status = form.querySelector<HTMLElement>('[role="status"]')!;
+  const interest = form.querySelector('select[name="interest"]')!;
+  const budget = form.querySelector('select[name="budget"]')!;
+  if (!(interest instanceof HTMLSelectElement && budget instanceof HTMLSelectElement)) {
+    throw new Error('Missing project options');
+  }
+  const params = new URLSearchParams(location.search);
+  const service = params.get('service') || '';
+  const packageId = service + ':' + params.get('plan');
+  interest.value = [...interest.options].some(option => option.value === packageId) ? packageId : service;
+  if (!interest.value) interest.selectedIndex = 0;
+  if (interest.value.startsWith('website-maintenance')) budget.value = 'Monthly support';
+  submit.disabled = false;
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const data = new FormData(form);
+    const recipient = form.dataset.email;
+    if (form.dataset.online !== 'true') {
+      data.set('interest', interest.selectedOptions[0].text);
+      const brief = [...data].map(([field, value]) => field + ': ' + value).join('\n');
+      if (recipient) {
+        location.href = 'mailto:' + recipient + '?subject=Project%20enquiry&body=' + encodeURIComponent(brief);
+      } else {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([brief], {type:'text/plain'}));
+        link.download = 'project-brief.txt';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      }
+      return;
+    }
+    submit.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    status.textContent = '';
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: data });
+      const result = await response.json() as { sent?: boolean; error?: string };
+      if (!response.ok || !result.sent) {
+        status.textContent = result.error || 'Unable to send. Please try again or email me directly.';
+        status.focus();
+        return;
+      }
+      form.hidden = true;
+      const sent = document.getElementById('sent')!;
+      sent.hidden = false;
+      sent.focus();
+      form.reset();
+    } catch {
+      status.textContent = 'Couldn’t confirm delivery. Please check your connection or email me directly.';
+      status.focus();
+    } finally {
+      submit.disabled = false;
+      form.removeAttribute('aria-busy');
+      (window as Window & { turnstile?: {reset: () => void} }).turnstile?.reset();
+    }
+  });
+</script>

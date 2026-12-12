@@ -1,0 +1,8 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+const { href = '/contact', small = false } = Astro.props;
+---
+<a href={href} class:list={['btn btn-primary group font-semibold gap-2 lg:gap-3', small ? 'h-11 px-4 text-[.95rem]' : 'h-[3.375rem] text-[.94rem] px-4 lg:text-base lg:px-6']}>
+  <slot>Start a project</slot>
+  <ArrowUpRight size={small ? 18 : 20} class="motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+</a>
