@@ -1,4 +1,4 @@
-export const areas = ['East Gwillimbury', 'Newmarket', 'Aurora', 'Markham'];
+export const areas = ['Canada'];
 export const email = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
 
 export interface Package {
@@ -12,7 +12,12 @@ export interface Service {
   slug: string;
   name: string;
   summary: string;
+  recurringCosts?: string;
+  title: string;
   pitch: string;
+  ctaText: string;
+  ctaHeading: string;
+  additionalCosts: string;
   intro: string;
   examples: [string, string][];
   packages: Package[];
@@ -20,13 +25,48 @@ export interface Service {
   questions: [string, string][];
 }
 
+const carePrice = 125;
+const appCosts = `Care ($${carePrice}/month) or a higher plan is required, plus separate hosting fees.`;
+export const webApps: Service = {
+  slug: 'web-app-development',
+  name: 'Custom web apps',
+  title: 'Custom Software & Web App Development in Canada',
+  summary: 'Client portals, booking systems and internal tools that show your team who’s responsible for the next step.',
+  recurringCosts: appCosts,
+  additionalCosts: appCosts,
+  pitch: 'When a spreadsheet stops working.',
+  intro: 'A job changes hands and someone has to chase an update. Voxel North builds custom web apps that put the history, owner and next action in one place.',
+  ctaText: 'Discuss my app',
+  ctaHeading: 'Where does your team lose track of a task?',
+  examples: [
+    ['Client portals', 'Give clients a place to sign in, share documents and check the status of a project without chasing updates by email.'],
+    ['Booking systems', 'Let customers reserve a time while your team manages availability, cancellations and reminders.'],
+    ['Internal tools', 'Bring job assignments, approvals and reporting into one workspace with different permissions for staff and managers.']
+  ],
+  packages: [{
+    name: 'Full web app',
+    price: 10000,
+    audience: 'For businesses that need a custom application from design through launch.',
+    features: ['Workflow planning and interface design', 'Responsive front end, server and database', 'User accounts, permissions and integrations as needed', 'Testing and deployment']
+  }],
+  terms: `${appCosts} I’ll estimate hosting based on usage and storage before you commit.`,
+  questions: [
+    ['What affects the build price?', 'The number of workflows, user roles, integrations and any existing data we need to move determine the scope of the build.'],
+    ['What happens after launch?', 'Your monthly plan covers routine maintenance and uptime checks. I quote new features separately.']
+  ]
+};
+
 export const services: Service[] = [
   {
     slug: 'web-design',
     name: 'Web design',
-    summary: 'Fast, custom Webflow websites that turn local searches into calls and bookings.',
-    pitch: 'Make it easy to book your business.',
-    intro: 'Give customers a clear path from finding you on their phone to asking for a quote. I design and build Webflow sites for trades, clinics and local businesses across York Region.',
+    title: 'Webflow Website Design for Canadian Businesses',
+    summary: 'Webflow websites that help customers find the right service, book a visit or ask for a quote on their phone.',
+    additionalCosts: 'Webflow hosting, paid tools and copywriting are separate.',
+    pitch: 'Make the first enquiry easy.',
+    intro: 'Someone finds your business on their phone. Can they tell if you cover their area, see what you offer and ask for a quote? Voxel North designs Webflow websites around those decisions.',
+    ctaText: 'Plan my website',
+    ctaHeading: 'What should a customer be able to do on your site?',
     examples: [
       ['Get found locally', 'Give each core service a place in search results with clear page titles, fast images and helpful local information.'],
       ['Turn visits into enquiries', 'Put the phone number, quote form or appointment calendar where customers need it, especially on mobile.'],
@@ -46,13 +86,17 @@ export const services: Service[] = [
   {
     slug: 'shopify',
     name: 'Shopify stores',
-    summary: 'Branded online stores with straightforward shopping, checkout and order management.',
-    pitch: 'A Shopify store built around how you sell.',
-    intro: 'Take your first order, move an existing catalogue or connect your online store to the sales counter. I build Shopify stores for independent retailers in York Region and across Canada.',
+    title: 'Shopify Store Development & Migrations in Canada',
+    summary: 'Shopify stores that help customers choose a product and let your team update offers, prices and collections.',
+    additionalCosts: 'Shopify subscriptions, paid themes and apps are separate.',
+    pitch: 'Your next sale starts on your schedule.',
+    intro: 'You set the offer. Your team should be able to publish it. Voxel North builds custom Shopify themes and moves existing catalogues for retailers across Canada.',
+    ctaText: 'Talk about my Shopify store',
+    ctaHeading: 'What would you like to change in your store?',
     examples: [
       ['Help buyers choose', 'Organize your catalogue into collections with product details and navigation that make the right item easy to find.'],
       ['Sell online and in person', 'Configure local pickup, delivery or shipping and map how orders make their way to the right location.'],
-      ['Plan the switch', 'For migrations, review product data, check redirects and test a complete order before changing your domain.']
+      ['Move an existing store', 'Map products and variants, redirect old links and test a complete order before switching the domain.']
     ],
     packages: [
       { name: 'Launch', price: 2500, audience: 'For your first branded storefront.', features: ['Up to 25 products', 'Payments and tax setup', 'Shipping or local pickup'] },
@@ -61,6 +105,7 @@ export const services: Service[] = [
     ],
     terms: 'Extra products are $150 per batch of 25. You supply product details and photos. Shopify subscriptions, paid themes and apps are separate. Migration scope depends on your current store.',
     questions: [
+      ['Can I sell in more than one language?', 'Yes. We’ll decide which pages and product details need translation, then set the language and currency options for each market. I’ll quote the work for your catalogue.'],
       ['Can I keep using my current domain?', 'Yes. We’ll check your domain settings and plan the cutover once your checkout and shipping options have been tested.'],
       ['Can you work on a store that’s already live?', 'Yes. I can quote a theme update, a new product template or an integration separately.']
     ]
@@ -68,9 +113,13 @@ export const services: Service[] = [
   {
     slug: 'business-automation',
     name: 'Business automation',
-    summary: 'Connect your everyday tools and take repetitive work off your plate.',
-    pitch: 'Spend less time moving data between tools.',
-    intro: 'Show me one job you repeat every week. I’ll trace each handoff, find what can run automatically and build a workflow your team can monitor.',
+    title: 'Business Automation & Workflow Integration in Canada',
+    summary: 'Connect your forms, sales tools and calendars so a new request gets to the right person with a reminder to follow up.',
+    additionalCosts: 'Tool subscriptions and ongoing support are quoted separately.',
+    pitch: 'One request. No retyping.',
+    intro: 'When a quote request lands in an inbox, someone still has to enter the lead, assign the job and remember to call. Voxel North connects the tools that handle those steps.',
+    ctaText: 'Describe a workflow',
+    ctaHeading: 'Which task keeps landing back on your desk?',
     examples: [
       ['Leads and appointments', 'Record new enquiries in your CRM, assign follow-ups and remind customers about upcoming appointments.'],
       ['Orders and inventory', 'Pass Shopify order details to your fulfilment tools and flag low stock for review.'],
@@ -83,22 +132,27 @@ export const services: Service[] = [
       ['What happens if a step fails?', 'We’ll agree on alerts, a manual fallback and who handles exceptions before the workflow goes live.']
     ]
   },
+  webApps,
   {
     slug: 'website-maintenance',
     name: 'Website maintenance',
-    summary: 'Ongoing edits, uptime checks and hands-on support for Webflow and Shopify.',
-    pitch: 'Keep your site current and working.',
-    intro: 'Get a developer who knows your website, checks it regularly and handles the small changes that pile up while you run your business.',
+    title: 'Website Maintenance for Webflow, Shopify & Custom Apps',
+    summary: 'Monthly content updates, uptime checks and support for Webflow sites, Shopify stores and custom web apps.',
+    additionalCosts: 'Extra work and automation support are quoted separately.',
+    pitch: 'Keep the details current.',
+    intro: 'Holiday hours change. A booking link moves. Your website needs someone to catch the small things customers rely on. Work directly with Chris Bishop on a monthly support plan.',
+    ctaText: 'Discuss monthly support',
+    ctaHeading: 'What needs regular attention on your site?',
     examples: [
       ['Keep content fresh', 'Send new hours, service photos or product updates for the next round of edits.'],
       ['Check the essentials', 'Monitor uptime and catch small issues with page speed, search visibility and links.'],
       ['Protect your enquiry flow', 'With Growth, I test forms or booking links and send a short monthly summary of what changed.']
     ],
     packages: [
-      { name: 'Care', price: 125, audience: 'For sites with occasional changes.', features: ['Routine updates and uptime checks', 'Minor SEO and speed fixes', 'About 1 hour of content edits per month'] },
+      { name: 'Care', price: carePrice, audience: 'For sites with occasional changes.', features: ['Routine updates and uptime checks', 'Minor SEO and speed fixes', 'About 1 hour of content edits per month'] },
       { name: 'Growth', price: 250, audience: 'For active websites and stores.', features: ['Everything in Care', 'About 2 hours of edits per month in total', 'Form or booking checks', 'Short monthly summary'] }
     ],
-    terms: 'Monthly plans cover Webflow and Shopify. I’ll confirm response times and edit allowances with you. Extra work and automation support are quoted separately.',
+    terms: 'Monthly plans cover Webflow, Shopify and custom web apps. Web apps require Care or higher, plus separate hosting. I’ll confirm response times and edit allowances with you. Extra work and automation support are quoted separately.',
     questions: [
       ['Do you support sites built by someone else?', 'Yes. I’ll review the current setup and any outstanding fixes before recommending a plan.'],
       ['Can I add a new page or feature?', 'Send the details and I’ll confirm what fits within your edit allowance. Larger additions get a separate estimate before work starts.']

@@ -8,6 +8,15 @@
 @theme {
   --font-sans: "Saira Variable", Arial, sans-serif;
   --container-studio: 78rem;
+  --text-opening: clamp(2.5rem, 15cqi, 5.9rem);
+  --text-page: clamp(2.6rem, calc(1.25rem + 4.7cqi), 5.6rem);
+  --text-project: clamp(3.15rem, 9cqi, 7rem);
+  --text-section: clamp(2.4rem, calc(1.2rem + 3.65cqi), 4.5rem);
+  --text-chapter: clamp(2.2rem, calc(1.2rem + 3cqi), 4rem);
+  --color-store-light: #e8eee2;
+  --color-store: #dce5d2;
+  --color-store-shade: #bbc9ad;
+  --text-row: clamp(1.62rem, calc(1rem + 1.22cqi), 2.25rem);
 }
 
 @plugin "daisyui/theme" {

@@ -1,5 +1,6 @@
 ---
 import logo from '../assets/SVG/Light/Voxel North - Logo - Horizontal - Light.svg?url';
+import mark from '../assets/SVG/Light/Voxel North - Icon - Light.svg?url';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 import Menu from '@lucide/astro/icons/menu';
 import X from '@lucide/astro/icons/x';
@@ -7,46 +8,92 @@ import Action from './Action.astro';
 import { services } from '../data/services';
 import { pagePath } from '../data/routes';
 
-const links = ['Work', 'Pricing', 'About'].map(name => ({ name, slug: name.toLowerCase() }));
-const active = (slug: string) => pagePath(Astro.url) === '/' + slug ? 'page' : undefined;
+const path = pagePath(Astro.url);
+const active = (slug: string) => path === '/' + slug ? 'page' : path.startsWith('/' + slug + '/') ? 'location' : undefined;
+const groups = [
+  { id: 'work', name: 'Work', links: [{ name: 'Selected work', slug: 'work' }, { name: 'Products', slug: 'products' }] },
+  { id: 'services', name: 'Services', links: services },
+];
+const current = 'text-primary underline underline-offset-6';
+const panel = 'dropdown max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-box border border-base-300 bg-base-100 shadow-xl';
+const item = 'flex min-h-11 items-center rounded-field px-3 text-base hover:bg-base-200 focus-visible:outline-offset-[-2px] aria-[current]:text-primary aria-[current]:underline aria-[current]:underline-offset-4';
 ---
-<header data-theme="carbon" class="relative z-20 border-b border-base-content/12 bg-neutral text-neutral-content">
-  <nav class="navbar mx-auto w-[88%] max-w-studio px-0 py-0 h-19 lg:h-23" aria-label="Main">
-    <div class="navbar-start flex-1">
-      <a href="/" aria-label="Voxel North home"><img src={logo} alt="Voxel North" width="210" height="35" class="w-40 sm:w-48 lg:w-53" /></a>
+<header data-theme="carbon" class="@container sticky top-0 z-30 border-b border-base-content/12 bg-neutral text-neutral-content [view-transition-name:masthead]">
+  <nav class="navbar mx-auto h-17 w-[88%] max-w-studio justify-between gap-2 p-0 @5xl:h-19 @5xl:gap-11" aria-label="Main">
+    <a href="/" aria-label="Voxel North home">
+      <img src={logo} alt="Voxel North" width="210" height="35" class="hidden w-32 object-contain @xs:block @sm:w-36 @2xl:w-44" />
+      <img src={mark} alt="" width="35" height="40" class="object-contain @xs:hidden" />
+    </a>
+    <div class="ml-auto hidden items-center gap-9 font-medium @5xl:flex">
+      {groups.map(({ id, name, links }) => (
+        <div class="group">
+          <button type="button" popovertarget={'nav-' + id} style={'anchor-name:--nav-' + id}
+            class:list={['flex min-h-11 cursor-pointer items-center gap-1.5 hover:text-primary', links.some(link => active(link.slug)) && current]}>
+            {name}
+            <ChevronDown size={15} aria-hidden="true" class="opacity-75 group-has-[:popover-open]:rotate-180 motion-safe:transition-transform" />
+          </button>
+          <div popover id={'nav-' + id} style={'position-anchor:--nav-' + id}
+            class:list={[panel, 'dropdown-center mt-4 w-60 p-2 text-base-content']}>
+            {links.map(link => (
+              <a href={'/' + link.slug} aria-current={active(link.slug)} class={item}>{link.name}</a>
+            ))}
+            {id === 'work' && (
+              <div class="mt-1 border-t border-base-300 pt-1">
+                <a href="/about" aria-current={active('about')} class:list={[item, 'text-base-content/75']}>About the studio</a>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+      <a href="/pricing" aria-current={active('pricing')} class:list={['py-3 hover:text-primary', active('pricing') && current]}>Pricing</a>
     </div>
-    <div class="navbar-center hidden gap-10 text-[1rem] font-medium lg:flex">
-      <details class="relative group">
-        <summary class="flex cursor-pointer items-center gap-1.5 py-3 hover:text-primary [&::-webkit-details-marker]:hidden">Services <ChevronDown size={16} class="group-open:rotate-180" /></summary>
-        <ul class="menu absolute top-full left-0 mt-2 w-65 rounded-box border border-base-300 bg-base-100 p-3 text-base shadow-xl">
-          {services.map(({name, slug}) => <li><a class="py-3 hover:text-primary" href={'/' + slug} aria-current={active(slug)}>{name}</a></li>)}
-        </ul>
-      </details>
-      {links.map(({name, slug}) => <a href={'/' + slug} aria-current={active(slug)} class="py-3 hover:text-primary aria-[current=page]:text-primary">{name}</a>)}
-    </div>
-    <div class="navbar-end flex-1 gap-4">
-      <div class="hidden sm:block"><Action small /></div>
-      <details class="relative group lg:hidden">
-        <summary aria-label="Navigation menu" class="btn btn-ghost btn-square [&::-webkit-details-marker]:hidden"><Menu class="group-open:hidden" /><X class="hidden group-open:block" /></summary>
-        <ul class="menu absolute right-0 mt-3 max-h-[75dvh] w-72 max-w-[88vw] flex-nowrap overflow-auto rounded-box border border-base-300 bg-neutral p-3 text-base shadow-2xl">
-          {[...services, ...links, { name: 'Start a project', slug: 'contact' }].map(({name, slug}) => <li><a href={'/' + slug} aria-current={active(slug)} class="py-3 hover:text-primary aria-[current=page]:text-primary">{name}</a></li>)}
-        </ul>
-      </details>
+    <div class="flex items-center gap-2 @2xl:gap-4">
+      <div class="hidden @2xl:block"><Action small /></div>
+      <a class="btn btn-primary btn-sm h-10 px-[12px] text-sm @2xl:hidden" href="/contact">Let’s talk</a>
+      <div class="group @5xl:hidden">
+        <button type="button" class="btn btn-ghost btn-square size-[44px]" aria-label="Navigation menu"
+          popovertarget="nav-mobile" style="anchor-name:--nav-mobile">
+          <Menu aria-hidden="true" class="group-has-[:popover-open]:hidden" />
+          <X aria-hidden="true" class="hidden group-has-[:popover-open]:block" />
+        </button>
+        <div popover id="nav-mobile" style="position-anchor:--nav-mobile"
+          class:list={[panel, 'dropdown-end mt-3 w-[88vw] max-w-sm divide-y divide-base-300 px-5 py-1 text-xl font-medium']}>
+          {groups.map(({ name, links }) => (
+            <details class="collapse group/section rounded-none" name="nav-section">
+              <summary class:list={['collapse-title flex min-h-14 items-center justify-between p-0', links.some(link => active(link.slug)) && current]}>
+                {name}
+                <ChevronDown size={18} aria-hidden="true" class="group-open/section:rotate-180 motion-safe:transition-transform" />
+              </summary>
+              <div class="collapse-content px-0">
+                {links.map(link => (
+                  <a href={'/' + link.slug} aria-current={active(link.slug)} class:list={[item, 'text-base-content/80']}>{link.name}</a>
+                ))}
+              </div>
+            </details>
+          ))}
+          <a href="/pricing" aria-current={active('pricing')} class:list={['flex min-h-14 items-center', active('pricing') && current]}>Pricing</a>
+          <a href="/about" aria-current={active('about')} class:list={['flex min-h-14 items-center', active('about') && current]}>About</a>
+        </div>
+      </div>
     </div>
   </nav>
 </header>
 <script>
-  for (const dropdown of document.querySelectorAll<HTMLDetailsElement>('header details')) {
-    function closeOutside(event: Event) {
-      if (!dropdown.contains(event.target as Node)) dropdown.open = false;
-    }
-    document.addEventListener('click', closeOutside);
-    document.addEventListener('focusin', closeOutside);
-    dropdown.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        dropdown.open = false;
-        dropdown.querySelector('summary')?.focus();
-      }
-    });
-  }
+  const nav = document.querySelector('header nav')!;
+  // Native popovers handle Escape and outside clicks. Close on keyboard exit too.
+  document.addEventListener('focusin', event => {
+    const panel = nav.querySelector<HTMLElement>('[popover]:popover-open');
+    if (!panel || panel.contains(event.target as Node)) return;
+    if (event.target instanceof HTMLButtonElement && event.target.popoverTargetElement === panel) return;
+    panel.hidePopover();
+  });
+  // The compact menu also takes over when visitors increase text size.
+  const mobileButton = nav.querySelector<HTMLButtonElement>('[popovertarget="nav-mobile"]')!;
+  new ResizeObserver(() => {
+    const panel = nav.querySelector<HTMLElement>('[popover]:popover-open');
+    if (panel && (panel.id === 'nav-mobile') !== (mobileButton.offsetWidth > 0)) panel.hidePopover();
+  }).observe(mobileButton);
+  document.getElementById('nav-mobile')!.addEventListener('beforetoggle', event => {
+    if (event.newState === 'open') nav.querySelector('details[open]')?.removeAttribute('open');
+  });
 </script>

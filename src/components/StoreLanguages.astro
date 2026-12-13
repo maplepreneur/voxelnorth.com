@@ -1,0 +1,58 @@
+---
+import Label from './Label.astro';
+const choices = [
+  {code: 'en', label: 'English', alt: 'The white Eco 3 selected as Pure White, with the price in Canadian dollars'},
+  {code: 'fr', label: 'Français', alt: 'Le même Eco 3 dans la couleur Blanc pur, avec le prix en dollars canadiens'},
+];
+---
+<section data-languages class="group/scene bg-base-200">
+  <div class="mx-auto grid w-[88%] max-w-studio items-center gap-9 py-16 md:grid-cols-[42%_1fr] md:gap-[8%] lg:py-24">
+    <div>
+      <Label>Language &amp; localisation</Label>
+      <h2 class="mt-5 text-chapter leading-[1.07] font-semibold tracking-[-.045em] text-balance">Pure White.<br /><span class="text-secondary" lang="fr">Blanc pur.</span></h2>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed">A colour swatch is tiny. The words next to it can change the length of a whole line. On FoodCycler’s Canadian storefront, the choice needs to feel just as clear in French as it does in English.</p>
+      <p class="mt-4 max-w-lg text-lg leading-relaxed">Chris built the theme for both languages and configured localisation and search engine optimisation. Here the market stays set to Canada, so you can compare the words while the currency stays the same.</p>
+    </div>
+    <div class="flex flex-col items-center gap-5">
+      <div class="grid w-full gap-4 rounded-box bg-store px-[9%] py-10 lg:py-15">
+        {choices.map(({code, label, alt}, i) => (
+          <figure data-translation lang={code} class:list={['mx-auto w-full max-w-90 overflow-hidden rounded-box bg-white p-4 shadow-lg motion-safe:transition-opacity motion-safe:duration-300 group-data-ready/scene:col-start-1 group-data-ready/scene:row-start-1 group-data-ready/scene:aria-hidden:opacity-0 sm:p-6', i === 0 && 'z-1']}>
+            <figcaption class="mb-4 flex items-center justify-between border-b border-base-300 pb-3 text-sm font-semibold">
+              <span>Eco 3</span><span>{label}</span>
+            </figcaption>
+            <img src={'/foodcycler/colour-' + code + '.webp'} width="696" height="608" loading="lazy" alt={alt} class="w-full object-contain" />
+          </figure>
+        ))}
+      </div>
+      <div class="hidden gap-1 rounded-field border border-base-300 bg-base-100 p-1 group-data-ready/scene:flex" role="group" aria-label="Compare the two Canadian storefronts">
+        {choices.map(({code,label}) => <button type="button" lang={code} class="btn btn-ghost min-h-11 px-7 aria-pressed:bg-neutral aria-pressed:text-neutral-content">{label}</button>)}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const scene = document.querySelector<HTMLElement>('[data-languages]');
+  if (scene) {
+    const buttons = scene.querySelectorAll('button');
+    const cards = scene.querySelectorAll('[data-translation]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let chosen = false;
+    function select(index: number) {
+      for (const [i, button] of buttons.entries()) {
+        button.setAttribute('aria-pressed', String(i === index));
+        cards[i].setAttribute('aria-hidden', String(i !== index));
+      }
+    }
+    buttons.forEach((button, i) => button.addEventListener('click', () => {
+      chosen = true;
+      select(i);
+    }));
+    select(0);
+    scene.dataset.ready = '';
+    // Match the language to the reader's scroll position until they take control.
+    const comparison = scene.querySelector('figure')!;
+    new IntersectionObserver(([entry]) => {
+      if (!chosen && !reduce.matches) select(entry.intersectionRatio >= .88 || entry.boundingClientRect.top < 0 ? 1 : 0);
+    }, {threshold: .88}).observe(comparison);
+  }
+</script>

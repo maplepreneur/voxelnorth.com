@@ -1,0 +1,28 @@
+/* The illustrative records inherit paper's sizing and use the two products' own palettes. */
+@plugin "daisyui/theme" {
+  name: "allison-preview";
+  themecontroller: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f7f9;
+  --color-base-300: #dce5eb;
+  --color-base-content: #192c42;
+  --color-primary: #006e68;
+  --color-primary-content: #ffffff;
+  --color-accent: #dceeea;
+  --color-accent-content: #192c42;
+}
+
+@plugin "daisyui/theme" {
+  name: "membase-preview";
+  themecontroller: false;
+  color-scheme: light;
+  --color-base-100: #fffdfc;
+  --color-base-200: #faf6f3;
+  --color-base-300: #e1d9d6;
+  --color-base-content: #26201e;
+  --color-primary: #d51c23;
+  --color-primary-content: #fffdfc;
+  --color-accent: #f2e9df;
+  --color-accent-content: #26201e;
+}

@@ -103,7 +103,7 @@ export function mount(root: HTMLElement, reduced: MediaQueryList) {
     if (time - last < 32) return;
     elapsed += Math.min(time - last, 50);
     last = time;
-    const progress = Math.min(1, Math.max(0, ((elapsed % 10500) - 3800) / 4400));
+    const progress = Math.min(1, (elapsed % 10500) / 4400);
     needle.rotation.z = -Math.PI * (1 - Math.cos(progress * Math.PI));
     mark.rotation.x += (targetX - mark.rotation.x) * 0.12;
     mark.rotation.y += (targetY - mark.rotation.y) * 0.12;

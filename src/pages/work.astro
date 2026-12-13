@@ -1,31 +1,57 @@
 ---
-import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import Feature from '../components/Feature.astro';
+import ProductPair from '../components/ProductPair.astro';
 import Label from '../components/Label.astro';
-import BrandPhotos from '../components/BrandPhotos.astro';
-import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-const projects = await getCollection('work');
+import Backdrop from '../components/Backdrop.astro';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+const process = [
+  ['Walk us through the task.', 'Show us how a customer orders, books or asks for a quote. We’ll trace what your team does next and agree on what needs to change, what it will cost and when it can go live.'],
+  ['Try it while we build.', 'You’ll get a working preview to try on your own phone. We’ll test the details together, like how a longer French product name fits or what happens when a ticket gets scanned twice.'],
+  ['Take the controls.', 'Before launch, we’ll walk your team through the changes they’ll make most often. For FoodCycler, that meant being able to put a new sale banner live without touching code.'],
+];
 ---
-<Layout title="Web and Shopify Development Work" description="Explore my experience developing websites and custom Shopify stores as a subcontractor with the Urroz team.">
-  <PageIntro label="Selected work" heading="Building for independent businesses." intro="My experience spans agency partnerships, custom Shopify builds and the daily work of running an online store." />
-  {projects.map(async project => {
-    const { Content } = await render(project);
-    const { title, role, summary, url, testimonial } = project.data;
-    return (
-      <article class="mx-auto grid w-[88%] max-w-studio gap-9 py-16 md:grid-cols-[2fr_3fr] lg:py-25">
-        <div>
-          <Label>{role}</Label>
-          <h2 class="mt-5 text-5xl font-semibold tracking-tight">{title}</h2>
-          {url && <a class="mt-6 inline-flex items-center gap-2 font-medium hover:underline" href={url}>Visit {title} <ArrowUpRight size={18} class="text-secondary" /></a>}
-        </div>
-        <div class="space-y-6 text-lg leading-relaxed">
-          <p class="text-2xl font-medium">{summary}</p>
-          <Content />
-          {project.id === 'urroz' && <BrandPhotos />}
-          {testimonial && <blockquote class="border-l-4 border-primary pl-6">“{testimonial.quote}”<cite class="mt-2 block">{testimonial.author}</cite></blockquote>}
-        </div>
-      </article>
-    );
-  })}
+<Layout title="Selected Work · Shopify & Custom Software" description="Explore FoodCycler’s bilingual Shopify store and the software we’re building for clinics and membership teams. See how we take a project from first call to launch." ctaHeading="What would you like to build together?">
+  <div class="relative isolate">
+    <div aria-hidden="true" data-theme="carbon" class="absolute inset-x-0 top-0 -z-10 h-[52%] overflow-hidden bg-neutral">
+      <Backdrop />
+    </div>
+    <div data-theme="carbon" class="mx-auto flex w-[88%] max-w-studio flex-wrap items-end justify-between gap-x-8 gap-y-3 bg-transparent pt-10 pb-7 text-neutral-content md:pt-16 md:pb-11">
+      <h1 class="text-page leading-none font-semibold tracking-[-.06em]">Selected work<span class="text-primary">.</span></h1>
+      <a class="inline-flex min-h-11 items-center gap-3 font-medium hover:text-primary" href="#process">How we work <ArrowDown size={18} class="text-primary" /></a>
+    </div>
+    <Feature />
+  </div>
+  <section aria-labelledby="software" class="mx-auto w-[88%] max-w-studio py-14 md:py-20">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-10">
+      <div>
+        <Label>Our products</Label>
+        <h2 id="software" class="mt-4 text-chapter leading-[1.06] font-semibold tracking-[-.045em] text-balance">Software we’re building.</h2>
+      </div>
+      <a class="inline-flex min-h-11 items-center gap-3 font-semibold hover:underline" href="/products">Explore both products <ArrowRight size={18} class="text-secondary" /></a>
+    </div>
+    <ProductPair />
+  </section>
+  <section id="process" aria-labelledby="how" class="scroll-mt-20 bg-base-200">
+    <div class="mx-auto grid w-[88%] max-w-studio items-start gap-8 py-14 md:py-22 lg:grid-cols-[36%_1fr] lg:gap-16">
+      <div>
+        <Label>Working together</Label>
+        <h2 id="how" class="mt-5 text-section leading-[1.03] font-semibold tracking-[-.05em]">How we work.</h2>
+        <a href="/pricing" class="mt-5 inline-flex min-h-11 items-center gap-3 font-semibold hover:underline">See pricing <ArrowRight size={18} class="text-secondary" /></a>
+      </div>
+      <ol class="divide-y divide-base-300">
+        {process.map(([title, body], index) => (
+          <li class="grid grid-cols-[auto_1fr] gap-x-5 py-8 first:pt-0 last:pb-0 md:gap-x-8">
+            <span aria-hidden="true" class="pt-1.5 text-sm font-semibold text-secondary tabular-nums">0{index + 1}</span>
+            <div>
+              <h3 class="text-2xl leading-tight font-semibold tracking-tight md:text-3xl">{title}</h3>
+              <p class="mt-3 max-w-xl text-lg leading-relaxed text-pretty text-base-content/80">{body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 </Layout>

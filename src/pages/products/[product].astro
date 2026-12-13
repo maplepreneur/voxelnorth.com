@@ -1,0 +1,151 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Layout from '../../layouts/Layout.astro';
+import Label from '../../components/Label.astro';
+import Backdrop from '../../components/Backdrop.astro';
+import ProductStage from '../../components/ProductStage.astro';
+import { products, softwareEnquiry, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map(product => ({ params: { product: product.slug }, props: { product } }));
+}
+interface Props { product: Product }
+const { product } = Astro.props;
+const next = products.find(item => item.slug !== product.slug)!;
+const clinic = product.slug === 'allison-health';
+---
+<Layout title={product.name} description={product.credit}
+  socialImage={'/social/' + product.slug + '.png'}
+  ctaHref={softwareEnquiry} ctaText="Discuss a software project"
+  ctaHeading={clinic ? 'Where does your team lose track of a task?' : 'What does your team have to check twice?'}>
+  <article>
+    <header data-theme="carbon" class="relative isolate bg-neutral text-neutral-content">
+      <Backdrop />
+      <div class="relative mx-auto w-[88%] max-w-studio pt-8 pb-12 md:pt-12 md:pb-16">
+        <nav class="breadcrumbs text-sm font-medium" aria-label="Breadcrumb">
+          <ul>
+            <li><a href="/products" class="link underline-offset-4">Products</a></li>
+            <li aria-current="page">{product.name}</li>
+          </ul>
+        </nav>
+        <div class="mt-6 grid items-end gap-5 lg:mt-10 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+          <div>
+            <h1 class="text-5xl leading-none font-semibold tracking-[-.055em] sm:text-7xl xl:text-[5.75rem]">{product.name}</h1>
+            <div class="mt-5 text-primary">
+              <Label>
+                <span class="max-sm:tracking-[.06em]">
+                  {product.audience}<span class="max-[360px]:hidden"> · </span><span class="whitespace-nowrap max-[360px]:block">In development</span>
+                </span>
+              </Label>
+            </div>
+          </div>
+          <p class="max-w-xl text-lg leading-relaxed text-pretty text-base-content/85 md:text-xl">{product.introduction}</p>
+        </div>
+      </div>
+    </header>
+
+    <section id="demo" aria-labelledby="story-heading" class="bg-base-200">
+      <div class="mx-auto w-[88%] max-w-studio py-10 lg:py-16">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 lg:mb-10">
+          <h2 id="story-heading" class="text-2xl font-semibold tracking-tight md:text-3xl">{product.story}</h2>
+          <p class="text-sm text-base-content/75">{clinic ? 'Prototype preview' : 'Product preview'} · Fictional records</p>
+        </div>
+        <div data-story class="group/story grid items-start gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+          <div class="min-w-0 group-data-[mode=scroll]/story:sticky group-data-[mode=scroll]/story:top-[calc(50svh-15rem)]">
+            <ProductStage product={product.slug} story />
+            <div class="mt-4 hidden grid-cols-3 gap-1 group-data-[mode]/story:grid" role="group" aria-label={product.story}>
+              {product.steps.map(({ label }, i) => (
+                <button type="button" data-control aria-pressed={i === 0} aria-controls={'chapter-' + i}
+                  class="btn btn-sm btn-ghost h-12 gap-1 rounded-none border-0 border-b-2 border-base-300 px-0 text-xs font-medium aria-pressed:border-primary aria-pressed:font-bold sm:gap-2 sm:text-base">
+                  <span class="font-mono text-xs text-secondary" aria-hidden="true">0{i + 1}</span>{label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <ol aria-live="polite" class="divide-y divide-base-300 wrap-anywhere group-data-[mode=manual]/story:self-center group-data-[mode=manual]/story:divide-y-0">
+            {product.steps.map((step, i) => (
+              <li data-chapter id={'chapter-' + i}
+                class="flex flex-col justify-center gap-4 py-8 group-data-[mode=manual]/story:py-0 group-data-[mode=scroll]/story:min-h-[46svh] group-data-[mode=scroll]/story:first:pt-[12svh] group-data-[mode=scroll]/story:last:pb-[12svh]">
+                <div class="text-secondary"><Label>0{i + 1} / 03</Label></div>
+                <h3 class="max-w-md text-3xl leading-[1.09] font-semibold tracking-tight text-balance lg:text-4xl xl:text-5xl">{step.title}</h3>
+                <p class="max-w-lg text-lg leading-relaxed text-pretty text-base-content/80">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="decision" class="mx-auto w-[88%] max-w-studio py-16 md:py-24">
+      <div class="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <div>
+          <h2 id="decision" class="max-w-xl text-4xl leading-[1.08] font-semibold tracking-[-.04em] text-balance lg:text-5xl">{product.outcome}</h2>
+          <p class="mt-6 max-w-lg text-xl leading-relaxed text-pretty">{product.takeaway}</p>
+        </div>
+        <div class="max-w-xl space-y-5 text-lg leading-relaxed text-pretty text-base-content/80">
+          <p>{product.team}</p>
+          <p>{product.context}</p>
+          {!clinic && (
+            <a class="link inline-flex items-center gap-1 py-2 font-semibold text-base-content underline-offset-4" href="https://www.membase.ca/">
+              Visit Membase <ArrowUpRight size={18} />
+            </a>
+          )}
+        </div>
+      </div>
+      <nav aria-label="Explore more" class="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-base-300 pt-6 font-semibold md:mt-20 md:text-lg">
+        <a class="link py-2 underline-offset-4" href="/web-app-development">Explore custom web apps</a>
+        <a class="inline-flex items-center gap-3 py-2 hover:underline" href={'/products/' + next.slug}>
+          Explore {next.name} <ArrowRight size={20} class="text-secondary" />
+        </a>
+      </nav>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  const story = document.querySelector<HTMLElement>('[data-story]');
+  if (story) {
+    const scenes = [...story.querySelectorAll<HTMLElement>('[data-scene]')];
+    const chapters = [...story.querySelectorAll<HTMLElement>('[data-chapter]')];
+    const controls = [...story.querySelectorAll<HTMLButtonElement>('[data-control]')];
+    const scrollStory = matchMedia('(min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference)');
+    let selected = 0;
+
+    function select(index: number) {
+      selected = index;
+      controls.forEach((button, i) => {
+        const active = i === index;
+        button.setAttribute('aria-pressed', String(active));
+        scenes[i].dataset.active = String(active);
+        chapters[i].hidden = !scrollStory.matches && !active;
+      });
+    }
+
+    // Keep the example in sync with the chapter at the viewport midpoint.
+    function followScroll() {
+      const index = chapters.findIndex(chapter => chapter.getBoundingClientRect().bottom > innerHeight / 2);
+      const nearest = index < 0 ? chapters.length - 1 : index;
+      if (nearest !== selected) select(nearest);
+    }
+
+    function setMode() {
+      if (!story) return;
+      story.dataset.mode = scrollStory.matches ? 'scroll' : 'manual';
+      select(selected);
+      if (scrollStory.matches) {
+        followScroll();
+        window.addEventListener('scroll', followScroll, { passive: true });
+      } else {
+        window.removeEventListener('scroll', followScroll);
+      }
+    }
+
+    controls.forEach((button, i) => button.addEventListener('click', () => {
+      if (scrollStory.matches) chapters[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+      else select(i);
+    }));
+    scrollStory.addEventListener('change', setMode);
+    setMode();
+  }
+</script>

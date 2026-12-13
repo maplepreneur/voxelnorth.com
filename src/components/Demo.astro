@@ -1,16 +1,13 @@
 ---
 import Label from './Label.astro';
 import Workflow from './Workflow.vue';
-import { pagePath } from '../data/routes';
 ---
-<section data-theme="carbon" class="bg-base-100 text-base-content">
-  <div class="mx-auto grid w-[88%] max-w-studio items-center gap-10 py-16 lg:grid-cols-2 lg:gap-24 lg:py-22">
-    <div>
-      <Label>Automation in action</Label>
-      <h2 class="mt-5 text-4xl leading-[1.1] font-semibold tracking-tight lg:text-5xl">From quote request to follow-up.</h2>
-      <p class="mt-5 text-lg text-base-content/75">See how one form submission can update your sales pipeline, notify your team and put a reminder on the calendar.</p>
-      {pagePath(Astro.url) === '/' && <a class="link mt-6 inline-block font-semibold text-primary underline-offset-5" href="/business-automation">Explore business automation</a>}
-    </div>
-    <Workflow client:visible />
+<section id="example" class="mx-auto w-[88%] max-w-studio pt-16 lg:pt-24">
+  <Label>Sample workflow · Fence repair</Label>
+  <h2 class="mt-5 mb-9 max-w-3xl text-4xl leading-[1.04] font-semibold tracking-[-.045em] text-balance md:text-5xl xl:text-6xl">From quote request to follow-up.</h2>
+  <Workflow client:visible />
+  <div class="mt-7 flex flex-col gap-2 text-base leading-relaxed sm:flex-row sm:gap-6">
+    <h3 class="shrink-0 font-semibold">If the calendar is offline</h3>
+    <p class="max-w-2xl text-base-content/75">The estimator gets an alert with the original lead and adds a reminder by hand. The team can still make the call while the connection is restored.</p>
   </div>
 </section>

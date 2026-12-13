@@ -2,11 +2,31 @@
 import Layout from '../layouts/Layout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Packages from '../components/Packages.astro';
-import { services } from '../data/services';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import { services, monthly, priceLabel } from '../data/services';
 ---
-<Layout title="Web Design, Shopify and Maintenance Pricing" description="Compare Webflow, Shopify and monthly support packages in Canadian dollars. Get a custom quote for a workflow automation in York Region.">
-  <PageIntro label="Pricing" heading="What will your project cost?" intro="All prices are in Canadian dollars. Website and store prices are starting points. I’ll confirm the scope and cost with you before work begins.">
-    {services.map(service => <a class="link py-2 underline-offset-6 hover:text-primary" href={'#' + service.slug}>{service.name}</a>)}
-  </PageIntro>
+<Layout title="Website, Shopify, Automation & Custom App Pricing in CAD"
+  description="Compare Canadian project prices for Webflow, Shopify and custom software, plus monthly maintenance and the separate costs of hosting and paid tools."
+  ctaHeading="Have a budget in mind?" ctaText="Discuss my project">
+  <PageIntro label="Pricing · Canadian dollars" heading="What should you budget?"
+    intro="Choose a service to compare packages. Chris will confirm the build, ongoing fees and any outside costs with you before work begins." />
+  <nav aria-label="Compare prices in Canadian dollars" class="mx-auto w-[88%] max-w-studio py-12 lg:py-18">
+    <div class="hidden gap-6 pb-4 text-xs font-semibold tracking-[.15em] uppercase md:grid md:grid-cols-[1fr_0.85fr_1.55fr_2rem]" aria-hidden="true">
+      <span>Service</span><span>Price in CAD</span><span>Additional costs</span>
+    </div>
+    <div class="divide-y divide-base-300 border-y border-base-content">
+      {services.map(service => (
+        <a class="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-5 hover:bg-base-200 md:grid-cols-[1fr_0.85fr_1.55fr_2rem] md:gap-6 md:py-6"
+          href={'#' + service.slug}>
+          <span class="text-xl font-semibold leading-tight tracking-tight lg:text-2xl">{service.name}</span>
+          <span class="col-start-1 text-lg font-medium tabular-nums md:col-start-auto lg:text-xl">
+            {monthly(service) && 'From '}{priceLabel(service)}
+          </span>
+          <span class="col-span-2 leading-relaxed text-pretty text-base-content/75 md:col-span-1">{service.additionalCosts}</span>
+          <ArrowDown aria-hidden="true" size={22} class="col-start-2 row-start-1 justify-self-end text-secondary motion-safe:transition-transform motion-safe:group-hover:translate-y-1 md:col-start-auto md:row-start-auto" />
+        </a>
+      ))}
+    </div>
+  </nav>
   {services.map(service => <Packages service={service} overview />)}
 </Layout>

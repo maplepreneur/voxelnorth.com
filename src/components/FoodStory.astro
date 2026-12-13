@@ -1,0 +1,48 @@
+---
+import Label from './Label.astro';
+import StoreLanguages from './StoreLanguages.astro';
+import Action from './Action.astro';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+---
+<section class="mx-auto grid w-[88%] max-w-studio gap-8 py-16 md:grid-cols-[42%_1fr] md:gap-[8%] lg:py-24">
+  <div>
+    <Label>The brief</Label>
+    <h2 class="mt-5 text-chapter leading-[1.07] font-semibold tracking-[-.045em] text-balance">A store for both sides of the counter.</h2>
+  </div>
+  <div class="space-y-5 text-lg leading-relaxed text-pretty md:text-xl"><slot /></div>
+</section>
+<section id="promotions" data-theme="carbon" class="bg-neutral text-base-content">
+  <div class="mx-auto w-[88%] max-w-studio py-16 lg:py-25">
+    <div class="grid items-end gap-6 md:grid-cols-2 md:gap-12">
+      <div>
+        <div class="text-primary"><Label>Merchant controls</Label></div>
+        <h2 class="mt-5 max-w-xl text-chapter leading-[1.06] font-semibold tracking-[-.05em] text-balance">A new offer, right on time.</h2>
+      </div>
+      <div class="max-w-xl text-lg leading-relaxed text-pretty text-base-content/85">
+        <p>When a promotion ends, the next offer needs to go up right away. Chris built an editable sale banner so the FoodCycler team can change that message themselves, without touching theme code.</p>
+        <a class="mt-4 inline-flex items-center gap-3 py-2 font-semibold text-primary hover:underline" href="/contact?service=shopify">Discuss a custom Shopify feature <ArrowRight size={18}/></a>
+      </div>
+    </div>
+    <figure class="mt-10">
+      <picture>
+        <source media="(max-width: 639px)" srcset="/foodcycler/home-mobile.webp" width="780" height="1688" />
+        <img class="mx-auto w-full rounded-box object-contain" loading="lazy" src="/foodcycler/home-desktop.webp" width="1600" height="1000" alt="FoodCycler’s holiday offer appears above the main navigation." />
+      </picture>
+      <figcaption class="mt-4 text-sm text-base-content/70">Shopper’s view · Canadian storefront, December 2026</figcaption>
+    </figure>
+  </div>
+</section>
+<StoreLanguages />
+<section class="mx-auto grid w-[88%] max-w-studio items-center gap-8 py-16 md:grid-cols-[42%_1fr] md:gap-[8%] lg:py-24">
+  <div>
+    <Label>From Figma to Shopify</Label>
+    <h2 class="mt-5 text-page leading-none font-semibold tracking-[-.065em]">One month<span class="text-secondary">.</span></h2>
+  </div>
+  <div>
+    <p class="max-w-xl text-lg leading-relaxed text-pretty md:text-xl">In one month, Urroz’s designs became a bilingual storefront with a custom theme and components the FoodCycler team could manage after handover.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+      <Action href="/contact?service=shopify">Talk about my Shopify store</Action>
+      <a class="inline-flex items-center gap-2 py-2 font-semibold hover:underline" href="/shopify">Explore Shopify services <ArrowRight size={18} class="text-secondary" /></a>
+    </div>
+  </div>
+</section>

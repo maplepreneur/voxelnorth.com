@@ -2,7 +2,7 @@
 import Pause from '@lucide/astro/icons/pause';
 import Play from '@lucide/astro/icons/play';
 ---
-<div id="compass" class="relative mx-auto aspect-square w-full max-w-[32rem] lg:max-w-[36rem]">
+<div id="compass" class="relative mx-auto aspect-square w-full max-w-[clamp(10rem,28svh,17rem)] md:order-last md:max-w-[32rem] lg:max-w-[36rem]">
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
     <div class="absolute inset-[7%] rounded-full border border-base-content/15"></div>
     <div class="absolute inset-[12%] rounded-full border border-dashed border-base-content/15"></div>
@@ -31,32 +31,16 @@ import Play from '@lucide/astro/icons/play';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const control = compass.querySelector('button')!;
   async function startCompass() {
-    control.disabled = true;
+    if (reduceMotion.matches) return;
+    reduceMotion.removeEventListener('change', startCompass);
     try {
       const { mount } = await import('../scripts/compass');
-      control.firstElementChild!.classList.remove('hidden');
-      control.lastElementChild!.classList.add('hidden');
-      control.setAttribute('aria-label', 'Pause compass animation');
       mount(compass, reduceMotion);
-      control.disabled = false;
     } catch {
+      // Keep the static logo if the module or WebGL is unavailable.
       control.hidden = true;
     }
   }
-  if (!reduceMotion.matches) {
-    if (matchMedia('(pointer: coarse), (max-width: 767px)').matches) {
-      control.hidden = false;
-      control.setAttribute('aria-label', 'Play compass animation');
-      control.firstElementChild!.classList.add('hidden');
-      control.lastElementChild!.classList.remove('hidden');
-      control.addEventListener('click', startCompass, { once: true });
-    } else {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        startCompass();
-      });
-      observer.observe(compass);
-    }
-  }
+  if (reduceMotion.matches) reduceMotion.addEventListener('change', startCompass);
+  else startCompass();
 </script>

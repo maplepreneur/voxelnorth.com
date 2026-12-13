@@ -2,7 +2,7 @@ import { services } from './services';
 
 export const budgets = [
   'Not sure yet', 'Under $1,500', '$1,500 to $3,000', '$3,000 to $6,000',
-  '$6,000 to $10,000', 'Over $10,000', 'Monthly support'
+  '$6,000 to $9,999', '$10,000 or more', 'Monthly support'
 ];
 export const interests = services.flatMap(service => [
   { value: service.slug, label: service.name },

@@ -1,5 +1,15 @@
+---
+/* Contours are drawn as a single light layer behind the compass and page headings. */
+const ridges = Array.from({ length: 62 }, (_, i) => {
+  const d = i * 15;
+  return `M${365 + d},-100 C${30 + d},100 ${930 + d * .74},27 ${685 + d * .76},275 S${690 + d},${435 + d * .17} ${306 + d},${503 + d * .28} S${105 + d},850 ${-150 + d},940`;
+});
+---
 <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-  <div class="absolute inset-0 bg-radial-[at_76%_45%] from-base-300/75 via-base-100 to-neutral to-80%"></div>
-  <div class="absolute inset-0 bg-[url('/carbon.webp')] bg-size-[91px_158px] opacity-40 [mask-image:linear-gradient(110deg,transparent_10%,black)]"></div>
-  <div class="absolute inset-0 bg-radial-[at_85%_110%] from-primary/13 to-transparent to-45%"></div>
+  <div class="absolute inset-0 bg-radial-[ellipse_at_76%_47%] from-base-300/60 via-base-100/90 to-neutral to-78%"></div>
+  <div class="absolute inset-0 bg-[url('/carbon.webp')] bg-size-[91px_158px] opacity-20 [mask-image:linear-gradient(105deg,transparent_20%,black)]"></div>
+  <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full text-accent/15 [mask-image:radial-gradient(ellipse_at_86%_54%,black_8%,transparent_79%)]" fill="none" stroke="currentColor">
+    {ridges.map((path,i) => <path d={path} stroke-width={i%6 ? .65 : 1.1} />)}
+  </svg>
+  <div class="absolute inset-0 bg-radial-[ellipse_at_78%_108%] from-primary/17 to-transparent to-47%"></div>
 </div>

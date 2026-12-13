@@ -1,0 +1,65 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Layout from '../../layouts/Layout.astro';
+import Label from '../../components/Label.astro';
+import Backdrop from '../../components/Backdrop.astro';
+import Storefront from '../../components/Storefront.astro';
+import FoodStory from '../../components/FoodStory.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('work')).map(project => ({
+    params: { project: project.id }, props: { project }
+  }));
+}
+interface Props { project: CollectionEntry<'work'> }
+const { project } = Astro.props;
+const { title, role, summary, url, testimonial, credits, cover, socialImage, status } = project.data;
+const isStore = cover === 'storefront';
+const { Content } = await render(project);
+---
+<Layout title={title + ' · ' + role} description={summary} socialImage={socialImage}
+  cta={!isStore}>
+  <article>
+    <header data-theme="carbon" class="relative isolate bg-neutral text-neutral-content">
+      <Backdrop />
+      <div class="relative mx-auto w-[88%] max-w-studio pt-8 pb-14 md:pt-12 md:pb-19">
+        <nav class="breadcrumbs text-sm font-medium" aria-label="Breadcrumb">
+          <ul><li><a href="/work" class="link underline-offset-4">Work</a></li><li aria-current="page">{title}</li></ul>
+        </nav>
+        <div class="mt-6 grid items-end gap-6 md:grid-cols-[1.12fr_1fr] lg:mt-10 lg:gap-12">
+          <div>
+            <h1 class="w-fit text-project leading-none font-semibold tracking-[-.055em]" data-project-art={'/work/' + project.id} data-art-name="project-title">{title}</h1>
+            <div class="mt-5 text-primary"><Label>{role}</Label></div>
+          </div>
+          <div>
+            <p class="max-w-xl text-lg leading-relaxed text-pretty text-base-content/85 md:text-xl">{summary}</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
+              {isStore && <a href="#promotions" class="py-2 text-primary hover:underline">See the editable banner</a>}
+              {url && <a class="inline-flex items-center gap-2 py-2 hover:underline" href={url}>Visit {title} <ArrowUpRight size={17} /></a>}
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="mx-auto mt-8 w-[88%] max-w-studio md:mt-14">
+      {isStore && <Storefront />}
+      <div class="mt-6 flex flex-wrap justify-between gap-3 border-b border-base-300 pb-6 text-sm font-medium md:text-base">
+        <span>{credits}</span><span>{isStore ? 'One month · Shopify' : status}</span>
+      </div>
+    </div>
+    {isStore ? <FoodStory><Content /></FoodStory> : (
+      <div class="mx-auto w-[88%] max-w-3xl space-y-6 py-16 text-lg leading-relaxed text-pretty md:py-22 md:text-xl [&_h2]:text-4xl [&_h2]:leading-[1.1] [&_h2]:font-semibold [&_h2]:tracking-[-.045em] [&_h2:not(:first-child)]:mt-14">
+        <Content />
+        {testimonial && <blockquote class="border-l-4 border-primary pl-6">“{testimonial.quote}”<cite class="mt-2 block">{testimonial.author}</cite></blockquote>}
+      </div>
+    )}
+    <nav aria-label="Related work" class="mx-auto flex w-[88%] max-w-studio flex-wrap items-center justify-between gap-4 border-t border-base-300 py-9 font-semibold">
+      <a href="/work" class="link underline-offset-4">All work</a>
+      <a class="inline-flex items-center gap-3 py-2 hover:underline" href="/work#process">
+        How we work <ArrowRight class="text-secondary" size={18} />
+      </a>
+    </nav>
+  </article>
+</Layout>

@@ -1,0 +1,37 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import { products } from '../data/products';
+import ProductStage from './ProductStage.astro';
+
+interface Props { showFounders?: boolean; showOverview?: boolean }
+const { showFounders = false, showOverview = false } = Astro.props;
+const Heading = showFounders ? 'h2' : 'h3';
+---
+<div class="grid gap-12 md:grid-cols-2 md:gap-6 lg:gap-9">
+  {products.map(product => (
+    <article class="card group relative min-w-0 gap-5">
+      <ProductStage product={product.slug} loading={showFounders ? 'eager' : 'lazy'} />
+      <div class="card-body gap-3 p-0 [&>p]:grow-0">
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs font-semibold tracking-[.08em] uppercase">
+          <span class="flex items-center gap-2"><span class="h-0.5 w-5 bg-primary" aria-hidden="true"></span>{product.audience}</span>
+          <span class="text-base-content/70">In development</span>
+        </div>
+        <Heading class="card-title text-3xl font-semibold tracking-tight lg:text-4xl">
+          <a href={'/products/' + product.slug} class="flex w-full items-center justify-between gap-4 outline-offset-4 after:absolute after:inset-0">
+            <span><span class="sr-only">Explore </span>{product.name}</span>
+            <ArrowUpRight size={28} class="shrink-0 text-secondary motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
+          </a>
+        </Heading>
+        {showOverview ? (
+          <p class="max-w-lg text-lg leading-snug text-pretty lg:text-xl">
+            <strong class="mb-2 block font-semibold text-balance">{product.tagline}</strong>
+            {product.overview}
+          </p>
+        ) : (
+          <p class="max-w-lg text-lg leading-snug text-balance lg:text-xl">{product.preview}</p>
+        )}
+        {showFounders && <p class="max-w-lg text-base leading-relaxed text-pretty text-base-content/75">{product.credit}</p>}
+      </div>
+    </article>
+  ))}
+</div>

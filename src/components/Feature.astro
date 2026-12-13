@@ -1,18 +1,37 @@
 ---
-import { getEntry } from 'astro:content';
-import ArrowRight from '@lucide/astro/icons/arrow-right';
+import { getCollection } from 'astro:content';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import Label from './Label.astro';
-import BrandPhotos from './BrandPhotos.astro';
-const { data } = (await getEntry('work', 'urroz'))!;
+import Storefront from './Storefront.astro';
+interface Props { featured?: boolean }
+const { featured = false } = Astro.props;
+const projects = (await getCollection('work', ({id}) => !featured || id === 'foodcycler')).sort((a, b) => a.data.order - b.data.order);
 ---
-<section class="border-y border-base-300 bg-base-200">
-  <div class="mx-auto grid w-[88%] max-w-studio items-center gap-9 py-16 md:grid-cols-2 md:py-21 lg:gap-20">
-    <div>
-      <Label>Selected work</Label>
-      <h2 class="mt-5 text-4xl font-semibold tracking-tight lg:text-5xl">Working with {data.title}</h2>
-      <p class="mt-6 max-w-lg text-lg leading-relaxed">{data.summary} When it came time to create Voxel North’s visual identity, Urroz designed the brand you see here.</p>
-      <a class="mt-5 inline-flex items-center gap-3 font-semibold hover:underline" href="/work">About the partnership <ArrowRight size={18} class="text-secondary" /></a>
-    </div>
-    <BrandPhotos />
+<section id="selected-work" aria-label={featured ? 'Featured work' : 'Client work'} class:list={[featured && 'bg-base-200']}>
+  <div class="relative mx-auto w-[88%] max-w-studio">
+    {featured && <span aria-hidden="true" data-guide class="absolute top-0 left-[77%] hidden h-24 w-px origin-top bg-primary lg:block" />}
+    {projects.map(({ id, data }) => (
+      <article data-theme="paper" class:list={[
+        'group relative grid items-center text-base-content',
+        featured ? 'gap-y-7 bg-base-200 py-13 md:py-20 lg:grid-cols-[36%_1fr] lg:gap-x-[6%] lg:py-24'
+          : 'overflow-hidden rounded-box bg-linear-125 from-store-light via-store to-store-shade lg:grid-cols-[40%_1fr] lg:py-8 [&+article]:mt-10'
+      ]}>
+        {data.cover === 'storefront' && (
+          <div class:list={[featured ? 'row-start-2 lg:col-start-2 lg:row-start-1' : 'lg:order-last']}>
+            <Storefront preview={featured} integrated={!featured} />
+          </div>
+        )}
+        <div class:list={[!featured && 'px-6 pb-8 sm:px-10 sm:pb-12 lg:py-9 lg:pr-0 lg:pl-14']}>
+          {featured ? <Label>Featured work</Label> : <p class="text-xs font-semibold tracking-[.15em] uppercase">Client project · Shopify</p>}
+          <h2 class="mt-4 w-fit text-section leading-none font-semibold tracking-[-.055em]" data-project-art={'/work/' + id} data-art-name="project-title">{data.title}</h2>
+          <p class="mt-5 max-w-md text-lg leading-relaxed text-pretty text-base-content/85">{data.summary}</p>
+          <p class="mt-5 text-sm font-medium text-base-content/80">{featured ? 'Shopify · One month · With Urroz' : data.role + ' · One month'}</p>
+          <a href={'/work/' + id} class="mt-6 inline-flex items-center gap-3 border-b border-secondary pb-1 text-lg font-semibold outline-offset-4 after:absolute after:inset-0 after:z-10">
+            <span>View case study<span class="sr-only">{' — ' + data.title}</span></span>
+            <ArrowUpRight size={20} class="motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
+          </a>
+        </div>
+      </article>
+    ))}
   </div>
 </section>

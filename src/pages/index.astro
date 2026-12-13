@@ -1,70 +1,77 @@
 ---
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import MapPin from '@lucide/astro/icons/map-pin';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
 import Layout from '../layouts/Layout.astro';
 import Action from '../components/Action.astro';
 import Backdrop from '../components/Backdrop.astro';
 import Compass from '../components/Compass.astro';
 import Services from '../components/Services.astro';
 import Label from '../components/Label.astro';
-import Demo from '../components/Demo.astro';
 import Feature from '../components/Feature.astro';
+import ProductPair from '../components/ProductPair.astro';
 import FAQ from '../components/FAQ.astro';
 import { services, priceLabel } from '../data/services';
+import brandPhoto from '../assets/phone.jpg';
 ---
-<Layout title="Web Design, Shopify & Automation in York Region" description="Independent web development for small businesses in East Gwillimbury, Newmarket, Aurora and Markham. Get a Webflow website, Shopify store or custom automation.">
-  <section data-theme="carbon" class="relative isolate bg-neutral text-neutral-content">
+<Layout title="Web Design, Shopify, Software & Automation in Canada" description="Work directly with Chris Bishop in York Region, Ontario. Voxel North builds websites, Shopify stores, custom apps and automations for growing businesses across Canada.">
+  <section data-theme="carbon" class="relative isolate overflow-hidden bg-neutral text-neutral-content">
     <Backdrop />
-    <div class="relative mx-auto grid w-[88%] max-w-studio items-center gap-10 pt-14 pb-10 md:grid-cols-[53%_47%] md:gap-0 md:py-17 xl:py-20">
-      <div>
-        <p class="flex items-center gap-2 text-[.78rem] font-semibold tracking-[.16em] text-primary uppercase">
-          <MapPin size={16} stroke-width={2.3} /> York Region, Ontario
-        </p>
-        <h1 class="mt-6 text-[2.15rem] leading-[1.06] font-semibold tracking-[-.045em] min-[360px]:text-[2.5rem] min-[400px]:text-[2.7rem] min-[440px]:text-5xl sm:text-[4rem] md:text-[2.75rem] lg:text-[3.6rem] xl:text-[4.5rem] 2xl:text-[4.8rem]">
-          Websites that win. <br />Automations that <br /><span class="text-primary">save time.</span>
+    <div class="relative mx-auto grid w-[88%] max-w-studio items-center gap-5 pt-6 pb-12 md:grid-cols-[54%_46%] md:gap-0 md:py-12 lg:py-16">
+      <Compass />
+      <div class="relative @container">
+        <div class="text-primary"><Label>Chris Bishop · York Region, ON</Label></div>
+        <h1 class="my-5 text-opening leading-[1.018] font-semibold tracking-[-.06em] sm:my-7">
+          <span class="block overflow-hidden pb-[.09em]"><span data-line class="block">What happens</span></span>
+          <span class="-mt-[.09em] block overflow-hidden pb-[.09em]"><span data-line class="block">after <span class="text-primary">the click?</span></span></span>
         </h1>
-        <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-pretty text-base-content/75 md:pr-5 xl:text-xl">I build websites, Shopify stores and custom automations for small businesses across York Region.</p>
-        <div class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 lg:gap-9">
+        <p class="max-w-[33rem] text-[1.05rem] leading-relaxed text-pretty text-base-content/80 md:max-w-[93%] md:text-lg lg:max-w-[32rem] lg:text-xl">
+          We build websites, Shopify stores and custom software for growing businesses across Canada. And we automate what comes next.
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-9 lg:gap-x-9">
           <Action />
-          <a href="/pricing" class="group inline-flex items-center gap-2 py-3 text-[.94rem] font-medium hover:text-primary sm:gap-3 sm:text-base">Explore pricing <ArrowRight size={19} class="transition-transform group-hover:translate-x-1" /></a>
+          <a href="#selected-work" class="group inline-flex items-center gap-2 py-3 font-medium hover:text-primary">See our work
+            <ArrowDown size={18} class="motion-safe:transition-transform motion-safe:group-hover:translate-y-1" />
+          </a>
         </div>
       </div>
-      <Compass />
+      <div aria-hidden="true" class="absolute bottom-0 left-[77%] hidden h-14 w-px origin-bottom bg-linear-to-t from-primary to-primary/10 md:block lg:h-19"></div>
     </div>
+  </section>
+  <Feature featured />
+  <section class="mx-auto w-[88%] max-w-studio py-16 lg:py-25" aria-labelledby="products">
+    <div class="flex flex-wrap items-end justify-between gap-5 pb-10">
+      <div>
+        <Label>Our products</Label>
+        <h2 id="products" class="mt-5 text-section leading-[1.05] font-semibold tracking-[-.05em] text-balance">Products we’re building.</h2>
+      </div>
+      <a class="inline-flex items-center gap-3 py-2 font-semibold hover:underline" href="/products">Explore our products <ArrowRight size={19} class="text-secondary" /></a>
+    </div>
+    <ProductPair showOverview />
   </section>
   <Services />
-  <Feature />
-  <Demo />
-  <section class="mx-auto grid w-[88%] max-w-studio gap-10 py-18 md:grid-cols-2 lg:py-24">
-    <div>
-      <Label>Pricing in CAD</Label>
-      <h2 class="mt-5 text-4xl font-semibold tracking-tight lg:text-5xl">Plan your budget.</h2>
-      <a href="/pricing" class="mt-6 inline-flex items-center gap-3 font-semibold hover:underline">Compare all packages <ArrowRight size={18} class="text-secondary" /></a>
-    </div>
-    <div class="border-t border-base-300">
-      {services.map(s => (
-        <a href={'/pricing#' + s.slug} class="flex flex-wrap items-center justify-between gap-2 border-b border-base-300 py-5 text-lg hover:text-secondary">
-          {s.name}<strong class="font-semibold">{priceLabel(s)}</strong>
-        </a>
-      ))}
-    </div>
-  </section>
   <section class="bg-base-200">
-    <div class="mx-auto grid w-[88%] max-w-studio gap-8 py-16 md:grid-cols-2 md:py-20">
+    <div class="mx-auto grid w-[88%] max-w-studio items-center gap-9 py-16 md:grid-cols-[40%_1fr] md:gap-[9%] lg:py-24">
+      <img src={brandPhoto.src} alt="The Voxel North compass designed by Urroz on a phone" loading="lazy" width={brandPhoto.width} height={brandPhoto.height} class="aspect-[5/4] w-full rounded-box object-cover" />
       <div>
         <Label>Behind Voxel North</Label>
-        <h2 class="mt-5 max-w-lg text-4xl font-semibold tracking-tight lg:text-5xl">Work directly with your developer.</h2>
-      </div>
-      <div class="text-lg leading-relaxed">
-        <p>I was born and raised in Markham and now live in the East Gwillimbury area. I started Voxel North to bring my experience in security automation and Shopify development to small businesses here at home.</p>
-        <a class="mt-5 inline-flex items-center gap-3 text-base font-semibold hover:underline" href="/about">More about me <ArrowRight size={18} class="text-secondary" /></a>
+        <h2 class="mt-5 text-section leading-[1.05] font-semibold tracking-[-.05em]">I’m Chris Bishop.</h2>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-pretty">I grew up in Markham and started Voxel North here in York Region. When you get in touch, you’ll talk to the person who’ll build your project and support it after launch.</p>
+        <a href="/about" class="mt-5 inline-flex items-center gap-3 py-2 font-semibold hover:underline">How I work <ArrowRight size={18} class="text-secondary" /></a>
       </div>
     </div>
   </section>
   <FAQ questions={[
-    ['Which areas do you serve?', 'I work with small businesses in East Gwillimbury, Newmarket, Aurora and Markham, as well as clients elsewhere in Canada remotely.'],
-    ['What does a website cost?', 'Webflow projects start at ' + priceLabel(services[0]).slice(5) + ' CAD. The number of pages, booking tools and integrations all affect the final quote.'],
-    ['Can you help with an existing store?', 'Yes. I can review your Shopify setup, build custom sections or connect your store to other tools.'],
-    ['Do you offer support after launch?', 'Yes. Care and Growth cover regular Webflow and Shopify updates. I also quote ongoing support for custom automations.']
+    ['Where do you work?', 'I’m based near East Gwillimbury, Ontario. I meet local clients in York Region and work remotely across Canada. International enquiries are welcome too.'],
+    ['What does a website cost?', 'Webflow projects start at ' + priceLabel(services[0]).replace(/^From /, '') + ' CAD. The number of pages, booking tools and integrations shape the final quote.'],
+    ['Can you help with an existing store?', 'Yes. I can review a Shopify setup, build a section your team can edit or connect your store to the tools you already use.'],
+    ['Do you offer support after launch?', 'Care and Growth cover ongoing website maintenance. Web apps require Care or higher, plus hosting. I quote ongoing support for custom automations separately.']
   ]} />
 </Layout>
+<script>
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && navigation?.type !== 'back_forward' && !location.hash) {
+    document.querySelectorAll('[data-line]').forEach((line, i) =>
+      line.animate([{ transform: 'translateY(65%)', opacity: 0.2 }, { transform: 'none', opacity: 1 }],
+        {duration: 520, delay: i * 65, easing: 'cubic-bezier(.18,.8,.25,1)', fill: 'backwards'}));
+  }
+</script>

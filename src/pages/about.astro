@@ -1,25 +1,59 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import Action from '../components/Action.astro';
+import Backdrop from '../components/Backdrop.astro';
+import BrandPhotos from '../components/BrandPhotos.astro';
 import Label from '../components/Label.astro';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+const paths = [
+  ['I need more local enquiries.', 'Make it easy for someone on a phone to find your services and ask for a quote.', 'Webflow design', '/web-design'],
+  ['My store needs a better way to sell.', 'Adapt product pages and ordering to the way your customers shop.', 'Shopify development', '/shopify'],
+  ['My team keeps entering the same data.', 'Connect the tools you already use so an enquiry can trigger the next step.', 'Business automation', '/business-automation'],
+  ['We’ve outgrown our spreadsheets.', 'Give staff or customers a shared place to manage bookings, records or approvals.', 'Custom web apps', '/web-app-development']
+];
 ---
-<Layout title="About Your York Region Web Developer" description="Born and raised in Markham and now living near East Gwillimbury, I build websites, stores and automations for small businesses across York Region.">
-  <PageIntro label="About Voxel North" heading="Born and raised in Markham." intro="I live in the East Gwillimbury area now. I started Voxel North to work directly with small business owners in East Gwillimbury, Newmarket, Aurora and Markham." />
-  <section class="mx-auto grid w-[88%] max-w-studio gap-9 py-16 md:grid-cols-[2fr_3fr] lg:py-24">
-    <div>
-      <Label>Independent studio</Label>
-      <h2 class="mt-5 text-4xl font-semibold tracking-tight">One point of contact.</h2>
+<Layout title="Chris Bishop, Founder & Developer" description="Meet Chris Bishop, the developer behind Voxel North. Based in York Region, Chris works directly with teams across Canada on websites, Shopify stores and custom software." ctaHeading="What would you like to change?" ctaText="Talk to Chris">
+  <section data-theme="carbon" class="relative isolate bg-neutral text-neutral-content">
+    <Backdrop />
+    <div class="relative mx-auto grid w-[88%] max-w-studio items-center gap-10 py-14 md:grid-cols-[3fr_2fr] lg:gap-18 lg:py-20">
+      <div>
+        <div class="text-primary"><Label>About Voxel North</Label></div>
+        <h1 class="mt-6 text-page leading-[1.03] font-semibold tracking-[-.055em] text-balance">I’m <span class="text-primary">Chris Bishop.</span></h1>
+        <p class="my-7 max-w-xl text-lg leading-relaxed text-base-content/80">I founded Voxel North so you can work directly with the developer building your project. I grew up in Markham and live near East Gwillimbury. I meet clients here in York Region and work remotely with teams across Canada.</p>
+        <Action>Tell me about your project</Action>
+      </div>
+      <BrandPhotos />
     </div>
-    <div class="space-y-6 text-lg leading-relaxed">
-      <p>I’m the developer you’ll speak with on the first call and the person building your site. That means we can talk through your day, find the parts that slow you down and decide what’s worth building.</p>
-      <p>In my day job as a senior security automation developer, I work on getting systems to share information reliably. For a local business, that can mean making sure every quote request reaches the right person, with a way to spot a missed handoff.</p>
-      <p>For years I’ve also worked as a subcontractor with <a href="/work" class="link underline-offset-4">the Urroz team</a>, developing websites and custom Shopify stores.</p>
+  </section>
+  <section class="mx-auto grid w-[88%] max-w-studio gap-8 py-16 md:grid-cols-[2fr_3fr] md:gap-14 lg:py-22">
+    <div>
+      <Label>How I work</Label>
+      <h2 class="mt-5 text-4xl font-semibold tracking-tight">Walk me through your last enquiry.</h2>
+      <a class="link mt-5 inline-block py-2 font-semibold underline-offset-4" href="https://www.linkedin.com/in/maplepreneur/">Find me on LinkedIn</a>
+    </div>
+    <div class="space-y-5 text-lg leading-relaxed">
+      <p>A customer asks for a quote on Friday afternoon. Where does it land? Who sees it? If that person is off on Monday, how does a colleague know the customer is still waiting?</p>
+      <p>I used to work on automation, cybersecurity and software development at Wealthsimple and CIBC. I still start by tracing the places where a task can slip through the cracks.</p>
+      <p>For your business, that might mean a quote request creates a customer record, alerts the right person and schedules a reminder. I’ll also show your team how to spot a missed request and pick up where the automation stopped.</p>
+      <p id="partnership" class="scroll-mt-28">I’ve spent years building websites, apps and Shopify stores alongside the design experts at <a class="link underline-offset-4" href="https://www.urroz.ca/">Urroz</a>. For <a class="link underline-offset-4" href="/work/foodcycler">FoodCycler</a>, I turned their Figma designs into a bilingual Shopify theme in one month.</p>
+      <p>I’m also a co-founder of <a class="link underline-offset-4" href="/products/membase">Membase</a> for membership organizations and <a class="link underline-offset-4" href="/products/allison-health">Allison Health</a> for clinics. Both products are in development.</p>
     </div>
   </section>
   <section class="bg-base-200">
-    <div class="mx-auto grid w-[88%] max-w-studio gap-8 py-16 md:grid-cols-[2fr_3fr]">
-      <div><Label>Built by Voxel North</Label><h2 class="mt-5 text-4xl font-semibold tracking-tight">Membase.ca</h2></div>
-      <p class="text-lg leading-relaxed">Alongside client work, I’m building my first independent software-as-a-service product, Membase. It’s currently in development.</p>
+    <div class="mx-auto w-[88%] max-w-studio py-16 lg:py-22">
+      <Label>Working together</Label>
+      <h2 class="mt-5 text-4xl font-semibold tracking-tight">What’s slowing you down?</h2>
+      <div class="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-2">
+        {paths.map(([need, detail, name, href]) => (
+          <div class="border-t border-base-300 pt-6">
+            <h3 class="text-2xl font-semibold tracking-tight">{need}</h3>
+            <p class="mt-3 max-w-lg leading-relaxed">{detail}</p>
+            <a class="mt-3 inline-flex items-center gap-3 py-2 font-semibold hover:underline" href={href}>{name} <ArrowRight size={18} class="text-secondary" /></a>
+          </div>
+        ))}
+      </div>
+      <p class="mt-10">Already up and running? I also offer <a class="link underline-offset-4" href="/website-maintenance">monthly maintenance and support</a>.</p>
     </div>
   </section>
 </Layout>

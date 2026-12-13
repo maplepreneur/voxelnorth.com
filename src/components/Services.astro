@@ -1,26 +1,31 @@
 ---
-import PanelsTopLeft from '@lucide/astro/icons/panels-top-left';
-import ShoppingBag from '@lucide/astro/icons/shopping-bag';
-import Workflow from '@lucide/astro/icons/workflow';
-import ShieldCheck from '@lucide/astro/icons/shield-check';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import { services } from '../data/services';
-const icons = [PanelsTopLeft, ShoppingBag, Workflow, ShieldCheck];
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Label from './Label.astro';
+import { services, priceLabel } from '../data/services';
 ---
-<section id="services" class="mx-auto w-[88%] max-w-studio py-14 lg:py-18" aria-label="Services">
-  <div class="grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-    {services.map((service, i) => {
-      const Icon = icons[i];
-      return (
-        <a href={'/' + service.slug} class="group border-base-300 max-sm:border-b max-sm:pb-8 sm:pr-7 sm:even:border-l sm:even:pl-7 lg:not-first:border-l lg:not-first:pl-8 lg:last:pr-0">
-          <div class="flex items-center justify-between">
-            <Icon size={38} stroke-width={1.65} class="text-primary" />
-            <ArrowUpRight size={22} class="text-base-content/50 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-secondary" />
+<section id="services" data-theme="carbon" class="bg-neutral text-base-content">
+  <div class="mx-auto w-[88%] max-w-studio py-16 lg:py-26">
+    <div class="flex flex-wrap items-end justify-between gap-6 pb-10">
+      <div>
+        <div class="text-primary"><Label>Services &amp; pricing</Label></div>
+        <h2 class="mt-5 text-section leading-[1.02] font-semibold tracking-[-.05em]">What we build.</h2>
+      </div>
+      <a class="inline-flex items-center gap-3 py-2 font-semibold hover:underline" href="/pricing">Compare packages in CAD <ArrowRight size={19} class="text-primary" /></a>
+    </div>
+    <div class="divide-y divide-base-300 border-y border-base-300">
+      {services.map((service, i) => (
+        <a class="group grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-3 py-7 lg:grid-cols-[2.5rem_1.1fr_1.1fr_auto_2rem] lg:py-9" href={'/' + service.slug}>
+          <span class="hidden font-medium text-primary tabular-nums lg:block">0{i+1}</span>
+          <h3 class="text-row leading-tight font-semibold tracking-[-.04em] group-hover:text-primary">{service.name}</h3>
+          <div class="col-span-2 max-w-lg text-base-content/75 lg:col-span-1">
+            <p>{service.summary}</p>
+            {service.recurringCosts && <p class="mt-2 text-sm">{service.recurringCosts}</p>}
           </div>
-          <h2 class="mt-6 text-[1.45rem] leading-tight font-semibold tracking-tight xl:text-[1.6rem]">{service.name}</h2>
-          <p class="mt-3 leading-relaxed text-base-content/75">{service.summary}</p>
+          <span class="min-w-32 font-medium tabular-nums lg:text-right">{priceLabel(service)}</span>
+          <ArrowUpRight size={24} class="col-start-2 row-start-1 justify-self-end text-primary motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 lg:col-auto lg:row-auto" />
         </a>
-      );
-    })}
+      ))}
+    </div>
   </div>
 </section>

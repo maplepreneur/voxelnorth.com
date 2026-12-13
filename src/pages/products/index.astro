@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProductPair from '../../components/ProductPair.astro';
+import { softwareEnquiry } from '../../data/products';
+---
+<Layout
+  title="Products – Allison Health and Membase"
+  description="Explore Allison Health for outpatient clinics and Membase for membership organizations, two software products Chris Bishop is building with industry partners."
+  ctaHref={softwareEnquiry} ctaHeading="What does your team keep track of by hand?" ctaText="Discuss a software project">
+  <PageIntro label="Products" heading="Software built with the people who do the work."
+    intro="What happens after a clinic visit or a ticket scan? Step through two fictional examples from the products Chris Bishop is building with his co-founders." />
+  <div class="mx-auto w-[88%] max-w-studio py-12 md:py-20">
+    <ProductPair showFounders />
+  </div>
+</Layout>

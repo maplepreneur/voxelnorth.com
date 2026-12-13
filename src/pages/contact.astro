@@ -1,85 +1,160 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Backdrop from '../components/Backdrop.astro';
 import Label from '../components/Label.astro';
 import Mail from '@lucide/astro/icons/mail';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import { email } from '../data/services';
+import Check from '@lucide/astro/icons/check';
+import { email, webApps, priceLabel } from '../data/services';
 import { budgets, interests, siteKey, sender } from '../data/enquiry';
 const online = Boolean(siteKey && email && sender);
+const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download project brief';
 ---
-<Layout title="Start a Project" description="Tell Voxel North about your York Region small business, website, Shopify or automation project. Request a quote directly from your developer." cta={false}>
-  <section class="mx-auto grid w-[88%] max-w-studio gap-10 py-14 md:py-22 lg:grid-cols-[2fr_3fr] lg:gap-20">
-    <div>
-      <Label>Contact</Label>
-      <h1 class="mt-6 text-5xl font-semibold tracking-[-.04em] md:text-6xl">Start a project<span class="text-secondary">.</span></h1>
-      <p class="mt-6 max-w-md text-lg leading-relaxed text-base-content/80">{email
-        ? 'Tell me a little about your business and what you want to change. I’ll follow up by email to talk through the scope, timeline and cost.'
-        : 'Online enquiries are coming soon. You can prepare a project brief here and download it to your device. Your details stay in your browser.'}</p>
-      {email && <a class="mt-7 inline-flex items-center gap-3 font-semibold hover:underline" href={'mailto:' + email}><Mail size={21} class="text-secondary" />{email}</a>}
-    </div>
-    <form method="post" action="/api/enquiry" id="enquiry" data-email={email} data-online={String(online)} class="grid min-w-0 gap-6 sm:grid-cols-2">
-      <label class="grid gap-2 font-medium">Name
-        <input class="input h-12 w-full text-base" autocomplete="name" name="name" required maxlength="100" />
-      </label>
-      <label class="grid gap-2 font-medium">Email
-        <input class="input h-12 w-full text-base" type="email" autocomplete="email" name="email" required maxlength="254" />
-      </label>
-      <label class="grid gap-2 font-medium">Business name (optional)
-        <input class="input h-12 w-full text-base" autocomplete="organization" name="business" maxlength="140" />
-      </label>
-      <label class="grid gap-2 font-medium">Website (optional)
-        <input class="input h-12 w-full text-base" inputmode="url" name="website" autocomplete="url" maxlength="350" />
-      </label>
-      <label class="grid min-w-0 gap-2 font-medium sm:col-span-2">What do you need?
-        <select class="select h-12 w-full min-w-0 text-base" name="interest" required>
-          <option value="">Choose a service</option>
-          {interests.map(option => <option value={option.value}>{option.label}</option>)}
-        </select>
-      </label>
-      <label class="grid min-w-0 gap-2 font-medium sm:col-span-2">Estimated budget (CAD)
-        <select class="select h-12 w-full min-w-0 text-base" name="budget">
-          {budgets.map(budget => <option>{budget}</option>)}
-        </select>
-      </label>
-      <label class="grid gap-2 font-medium sm:col-span-2">Tell me about your project
-        <textarea class="textarea min-h-36 w-full text-base" name="message" maxlength="4000" required placeholder="What would you like customers or your team to be able to do?"></textarea>
-      </label>
-      <div class="space-y-5 sm:col-span-2">
-        <p class="text-sm text-base-content/75">I’ll use these details to respond to your enquiry. <a class="link" href="/privacy">Privacy policy</a></p>
-        {online && <>
-          <div class="cf-turnstile" data-sitekey={siteKey} data-action="enquiry" data-size="flexible"></div>
-          <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-        </>}
-        <noscript>Enable JavaScript to use this form.</noscript>
-        <button type="submit" disabled class="btn btn-primary h-13 gap-4 px-6 text-base">
-          {online ? 'Send enquiry' : email ? 'Open email draft' : 'Download project brief'} <ArrowUpRight size={19} />
-        </button>
-        <p role="status" tabindex="-1" class="font-medium text-error"></p>
+<Layout title="Start a Project with Chris Bishop" description="Talk to Chris Bishop about your website, Shopify store, custom software or automation. Based in York Region and working with growing businesses across Canada." cta={false}>
+  <section data-theme="carbon" class="relative isolate bg-neutral text-neutral-content">
+    <Backdrop />
+    <div class="relative mx-auto grid w-[88%] max-w-studio items-start gap-9 py-11 sm:py-16 lg:grid-cols-[4fr_6fr] lg:gap-16 lg:py-22 xl:gap-24">
+      <div class="lg:pt-6">
+        <div class="text-primary"><Label>Start a project</Label></div>
+        <h1 class="mt-5 max-w-xl text-[2.75rem] leading-[1.02] font-semibold tracking-[-.055em] text-balance sm:text-6xl xl:text-7xl">Tell me what you’re building<span class="text-primary">.</span></h1>
+        <p class="mt-5 max-w-lg text-lg leading-relaxed text-pretty text-base-content/85 lg:mt-8 lg:text-xl">
+          I’m Chris Bishop. {email
+            ? 'Send me a few lines about your project. I’ll review your needs and budget, then email you to arrange a conversation.'
+            : 'Tell me about your project on LinkedIn. You can also prepare a short brief below to share with me.'}
+        </p>
+        {email ? <a class="mt-5 inline-flex max-w-full items-center gap-3 py-2 font-semibold underline-offset-4 hover:underline lg:text-lg" href={'mailto:' + email}>
+          <Mail size={21} class="shrink-0 text-primary" aria-hidden="true" /><span class="break-all">{email}</span>
+        </a> : <a class="mt-4 inline-flex items-center gap-3 border-b border-primary py-1 text-lg font-semibold" href="https://www.linkedin.com/in/maplepreneur/">
+          Find Chris on LinkedIn <ArrowUpRight size={19} class="text-primary" aria-hidden="true" />
+        </a>}
+        <p class="mt-5 max-w-md border-t border-base-content/20 pt-5 leading-relaxed text-base-content/75 lg:mt-10 lg:pt-7">
+          I’m based in York Region, Ontario, and work with businesses across Canada. International enquiries are welcome.
+        </p>
       </div>
-    </form>
-    <div id="sent" hidden tabindex="-1" class="rounded-box bg-base-200 p-10">
-      <h2 class="text-3xl font-semibold">Thanks for getting in touch.</h2>
-      <p class="mt-4">Your enquiry has been sent. I’ll reply to the email address you provided.</p>
-      <a href="/" class="btn btn-neutral mt-6">Back to home</a>
+      <div data-theme="paper" class="min-w-0 bg-base-100 px-5 py-7 text-base-content sm:p-10 xl:p-12">
+        <form method="post" action="/api/enquiry" id="enquiry" data-email={email} data-online={String(online)} class="grid min-w-0 gap-x-5 gap-y-6 sm:grid-cols-2">
+          {!online && <p class="border-l-2 border-primary pl-4 leading-relaxed sm:col-span-2">
+            {email
+              ? 'This form opens a draft in your email app. Send the draft there to reach me.'
+              : 'The download stays on your device. Share it with me on LinkedIn when you’re ready.'}
+          </p>}
+          <label class="grid min-w-0 gap-2 font-medium">What do you need?
+            <select class="select h-12 w-full min-w-0 border-base-content/45 text-base font-normal" name="interest" required>
+              <option value="">Choose a service</option>
+              {interests.map(option => <option value={option.value}>{option.label}</option>)}
+            </select>
+          </label>
+          <label class="grid min-w-0 gap-2 font-medium">Estimated budget (CAD)
+            <select class="select h-12 w-full min-w-0 border-base-content/45 text-base font-normal" name="budget">
+              {budgets.map(budget => <option>{budget}</option>)}
+            </select>
+          </label>
+          <p hidden id="app-terms" data-service={webApps.slug} role="status" class="border-l-2 border-primary pl-4 leading-relaxed sm:col-span-2">
+            {priceLabel(webApps)} CAD. {webApps.terms}
+          </p>
+          <div class="sm:col-span-2">
+            <label for="project" class="font-medium">Tell me about your project</label>
+            <p id="project-hint" class="mt-1 mb-3 text-base-content/75">What would you like customers or your team to be able to do?</p>
+            <textarea id="project" class="textarea block min-h-32 w-full border-base-content/45 text-base" name="message" aria-describedby="project-hint" maxlength="4000" required></textarea>
+          </div>
+          <label class="grid min-w-0 gap-2 font-medium">Name
+            <input class="input h-12 w-full min-w-0 border-base-content/45 text-base font-normal" autocomplete="name" name="name" required maxlength="100" />
+          </label>
+          <label class="grid min-w-0 gap-2 font-medium">Email
+            <input class="input h-12 w-full min-w-0 border-base-content/45 text-base font-normal" type="email" autocomplete="email" name="email" required maxlength="254" />
+          </label>
+          <details class="border-y border-base-300 sm:col-span-2">
+            <summary class="cursor-pointer py-4 font-medium">Business name and website <span class="font-normal text-base-content/70">(optional)</span></summary>
+            <div class="grid gap-5 pb-6 sm:grid-cols-2">
+              <label class="grid min-w-0 gap-2 font-medium">Business name
+                <input class="input h-12 w-full min-w-0 border-base-content/45 text-base font-normal" autocomplete="organization" name="business" maxlength="140" />
+              </label>
+              <label class="grid min-w-0 gap-2 font-medium">Website
+                <input class="input h-12 w-full min-w-0 border-base-content/45 text-base font-normal" inputmode="url" name="website" autocomplete="url" maxlength="350" />
+              </label>
+            </div>
+          </details>
+          <div class="space-y-5 sm:col-span-2">
+            <p class="text-sm leading-relaxed text-base-content/75">I’ll use what you send to respond to your enquiry. <a class="link underline-offset-4" href="/privacy">Privacy policy</a></p>
+            {online && <>
+              <div class="cf-turnstile" data-sitekey={siteKey} data-action="enquiry" data-size="flexible"></div>
+              <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+            </>}
+            <noscript>Enable JavaScript to use this form.</noscript>
+            <div id="enquiry-error" hidden role="alert" tabindex="-1" class="border-l-2 border-error py-1 pl-4 font-medium text-error">
+              <p></p>
+              {email && <a class="link mt-2 inline-block underline-offset-4" href={'mailto:' + email}>Email Chris directly</a>}
+            </div>
+            <button type="submit" disabled class="btn btn-primary h-13 max-w-full gap-3 px-5 text-base">
+              <span>{action}</span> <ArrowUpRight size={19} aria-hidden="true" />
+            </button>
+            <p id="enquiry-status" role="status" class="leading-relaxed empty:hidden"></p>
+          </div>
+        </form>
+        <div id="sent" hidden tabindex="-1" aria-labelledby="sent-title">
+          <Check class="text-secondary" size={40} aria-hidden="true" />
+          <h2 id="sent-title" class="mt-5 text-4xl font-semibold tracking-tight">Thanks for getting in touch.</h2>
+          <p class="mt-4 text-lg">Your enquiry has been sent. I’ll reply to the email address you provided.</p>
+          <a href="/" class="btn btn-neutral mt-6">Back to home</a>
+        </div>
+      </div>
     </div>
   </section>
 </Layout>
 <script>
   const form = document.querySelector<HTMLFormElement>('#enquiry')!;
-  const submit = form.querySelector('button')!;
-  const status = form.querySelector<HTMLElement>('[role="status"]')!;
-  const interest = form.querySelector('select[name="interest"]')!;
-  const budget = form.querySelector('select[name="budget"]')!;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const buttonText = submit.querySelector('span')!;
+  const error = document.getElementById('enquiry-error')!;
+  const status = document.getElementById('enquiry-status')!;
+  const interest = form.querySelector('select[name="interest"]');
+  const budget = form.querySelector('select[name="budget"]');
   if (!(interest instanceof HTMLSelectElement && budget instanceof HTMLSelectElement)) {
     throw new Error('Missing project options');
   }
+  const terms = document.getElementById('app-terms')!;
+  const hint = document.getElementById('project-hint')!;
+  const defaultHint = hint.textContent;
+  const prompts: Record<string, string> = {
+    'web-design': 'What should someone be able to find, book or request on your website?',
+    'shopify': 'What do you sell? What would you like to update yourself, such as a sale banner?',
+    'web-app-development': 'Where does your team lose track of a task? Leave out private client or patient details.',
+    'business-automation': 'Which task do you repeat, and which tools do you use to get it done?',
+    'website-maintenance': 'What runs your site today, and which updates or checks would you like help with?'
+  };
   const params = new URLSearchParams(location.search);
   const service = params.get('service') || '';
   const packageId = service + ':' + params.get('plan');
-  interest.value = [...interest.options].some(option => option.value === packageId) ? packageId : service;
-  if (!interest.value) interest.selectedIndex = 0;
-  if (interest.value.startsWith('website-maintenance')) budget.value = 'Monthly support';
+  const options = [...interest.options];
+  if (options.some(option => option.value === packageId)) interest.value = packageId;
+  else if (options.some(option => option.value === service)) interest.value = service;
+
+  let suggestedMonthlyBudget = false;
+  budget.addEventListener('change', () => { suggestedMonthlyBudget = false; });
+  const updateService = () => {
+    const slug = interest.value.split(':')[0];
+    terms.hidden = slug !== terms.dataset.service;
+    if (terms.hidden) interest.removeAttribute('aria-describedby');
+    else interest.setAttribute('aria-describedby', terms.id);
+    hint.textContent = prompts[slug] ?? defaultHint;
+    if (slug === 'website-maintenance' && budget.selectedIndex === 0) {
+      budget.value = 'Monthly support';
+      suggestedMonthlyBudget = true;
+    } else if (slug !== 'website-maintenance' && suggestedMonthlyBudget) {
+      budget.selectedIndex = 0;
+      suggestedMonthlyBudget = false;
+    }
+  };
+  interest.addEventListener('change', updateService);
+  updateService();
   submit.disabled = false;
+
+  function showError(message: string) {
+    error.querySelector('p')!.textContent = message;
+    error.hidden = false;
+    buttonText.textContent = 'Try again';
+    error.focus();
+  }
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -90,6 +165,7 @@ const online = Boolean(siteKey && email && sender);
       data.set('interest', interest.selectedOptions[0].text);
       const brief = [...data].map(([field, value]) => field + ': ' + value).join('\n');
       if (recipient) {
+        status.textContent = 'Your enquiry is still a draft. Send it in your email app or email me directly.';
         location.href = 'mailto:' + recipient + '?subject=Project%20enquiry&body=' + encodeURIComponent(brief);
       } else {
         const link = document.createElement('a');
@@ -97,18 +173,19 @@ const online = Boolean(siteKey && email && sender);
         link.download = 'project-brief.txt';
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        status.textContent = 'Your brief is for your records. No enquiry was sent.';
       }
       return;
     }
     submit.disabled = true;
     form.setAttribute('aria-busy', 'true');
-    status.textContent = '';
+    buttonText.textContent = 'Sending…';
+    error.hidden = true;
     try {
       const response = await fetch(form.action, { method: 'POST', body: data });
       const result = await response.json() as { sent?: boolean; error?: string };
-      if (!response.ok || !result.sent) {
-        status.textContent = result.error || 'Unable to send. Please try again or email me directly.';
-        status.focus();
+      if (!response.ok || result.sent !== true) {
+        showError(result.error || 'Unable to send. Please try again or email me directly.');
         return;
       }
       form.hidden = true;
@@ -117,8 +194,7 @@ const online = Boolean(siteKey && email && sender);
       sent.focus();
       form.reset();
     } catch {
-      status.textContent = 'Couldn’t confirm delivery. Please check your connection or email me directly.';
-      status.focus();
+      showError('Couldn’t confirm delivery. Please check your connection or email me directly.');
     } finally {
       submit.disabled = false;
       form.removeAttribute('aria-busy');

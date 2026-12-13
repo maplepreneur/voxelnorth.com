@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
+import saira from '@fontsource-variable/saira/files/saira-latin-wght-normal.woff2?url';
+import Backdrop from '../components/Backdrop.astro';
+import Label from '../components/Label.astro';
 import Header from '../components/Header.astro';
+import PageTransition from '../components/PageTransition.astro';
 import { pagePath } from '../data/routes';
 import Action from '../components/Action.astro';
 import logo from '../assets/SVG/Light/Voxel North - Logo - Horizontal - Light.svg?url';
@@ -12,33 +16,43 @@ interface Props {
   service?: Service;
   noindex?: boolean;
   cta?: boolean;
+  ctaHref?: string;
+  ctaHeading?: string;
+  ctaText?: string;
+  socialImage?: string;
 }
-const { title, description, service, noindex, cta = true } = Astro.props;
+const { title, description, service, noindex, cta = true, ctaHeading = 'What would you like to build?', ctaText = 'Start a project', ctaHref = service ? '/contact?service=' + service.slug : '/contact', socialImage = '/social.png' } = Astro.props;
 const home = Astro.site!.href;
 const canonical = new URL(pagePath(Astro.url), home).href;
-const image = new URL('/social.png', home).href;
+const section = pagePath(Astro.url).match(/^\/(work|products)\//)?.[1];
+const image = new URL(socialImage, home).href;
 const org = { '@id': home + '#studio' };
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { ...org, '@type': 'Organization', name: 'Voxel North', url: home,
+      founder: { '@type': 'Person', name: 'Chris Bishop', url: new URL('/about', home).href,
+        sameAs: 'https://www.linkedin.com/in/maplepreneur/' },
       logo: new URL(logo, home).href, email: email || undefined, areaServed: areas },
     ...(service ? [{ '@type': 'Service', name: service.name, provider: org,
       url: canonical, areaServed: areas, description: service.summary }] : []),
     ...(canonical === home ? [] : [{ '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: home },
-      { '@type': 'ListItem', position: 2, name: service?.name || title, item: canonical }
+      ...(section ? [{ '@type': 'ListItem', position: 2, name: section === 'work' ? 'Work' : 'Products', item: new URL('/' + section, home).href }] : []),
+      { '@type': 'ListItem', position: section ? 3 : 2, name: service?.name || title, item: canonical }
     ] }])
   ]
 };
 const analytics = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---
 <!doctype html>
-<html lang="en-CA" data-theme="paper" class="motion-safe:scroll-smooth scroll-pt-8">
+<html lang="en-CA" data-theme="paper" class="scroll-pt-21 lg:scroll-pt-25">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={saira} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="theme-color" content="#131211" />
+    <PageTransition />
     <title>{title} | Voxel North</title>
     <meta name="description" content={description} />
     {(noindex || !import.meta.env.PUBLIC_SITE_URL) && <meta name="robots" content="noindex" />}
@@ -52,27 +66,32 @@ const analytics = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
     {analytics && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token:analytics})}></script>}
   </head>
   <body class="font-sans antialiased selection:bg-primary selection:text-primary-content">
-    <a href="#main" class="btn btn-primary absolute -top-20 left-4 z-30 focus:top-4">Skip to content</a>
+    <a href="#main" class="btn btn-primary fixed -top-20 left-4 z-40 focus:top-4">Skip to content</a>
     <Header />
-    <main id="main">
+    <main id="main" class="@container">
       <slot />
-      {cta && <section data-theme="carbon" class="bg-base-100 text-base-content">
-        <div class="mx-auto flex w-[88%] max-w-studio flex-wrap items-center justify-between gap-8 py-16 md:py-22">
-          <h2 class="max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">What could work better for your business?</h2>
-          <Action />
+      {cta && <section data-theme="carbon" class="relative isolate bg-neutral text-neutral-content">
+        <Backdrop />
+        <div class="relative mx-auto flex w-[88%] max-w-studio flex-wrap items-center justify-between gap-8 py-17 md:py-24">
+          <div class="max-w-3xl">
+            <div class="text-primary"><Label>Work with Chris</Label></div>
+            <h2 class="mt-5 text-section leading-[1.05] font-semibold tracking-[-.05em] text-balance">{ctaHeading}</h2>
+          </div>
+          <Action href={ctaHref}>{ctaText}</Action>
         </div>
       </section>}
     </main>
     <footer data-theme="carbon" class="bg-neutral text-neutral-content">
       <div class="mx-auto w-[88%] max-w-studio">
-        <div class="footer py-14 text-base md:footer-horizontal">
+        <div class="footer gap-10 py-14 text-base sm:footer-horizontal">
           <aside class="max-w-xs">
             <a href="/"><img src={logo} width="190" height="32" alt="Voxel North home" /></a>
-            <p class="mt-3 text-base-content/75">Serving East Gwillimbury, Newmarket, Aurora and Markham, Ontario.</p>
+            <p class="mt-3 text-base-content/75">Based in York Region, Ontario.<br />Working with teams across Canada.</p>
             {email && <a class="link link-hover text-primary" href={'mailto:' + email}>{email}</a>}
           </aside>
           <nav aria-label="Services">
@@ -81,7 +100,7 @@ const analytics = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
           </nav>
           <nav aria-label="Studio">
             <h2 class="footer-title">Studio</h2>
-            {['Work', 'Pricing', 'About', 'Contact'].map(name => <a class="link link-hover" href={'/' + name.toLowerCase()}>{name}</a>)}
+            {['Work', 'Products', 'Pricing', 'About', 'Contact'].map(name => <a class="link link-hover" href={'/' + name.toLowerCase()}>{name}</a>)}
           </nav>
         </div>
         <div class="flex justify-between border-t border-base-300 py-6 text-sm text-base-content/75">
@@ -89,5 +108,26 @@ const analytics = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
         </div>
       </div>
     </footer>
+    <script>
+      // History restores scroll on a full page load, but some browsers drop link focus.
+      document.querySelectorAll<HTMLAnchorElement>('main a[href^="/work/"], main a[href^="/products/"]').forEach(link => {
+        link.addEventListener('click', event => {
+          if (!event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0) {
+            history.replaceState({ ...history.state, returnToProject: link.getAttribute('href') }, '');
+          }
+        });
+      });
+      window.addEventListener('pageshow', event => {
+        const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+        const href = history.state?.returnToProject;
+        if (!href || (!event.persisted && navigation?.type !== 'back_forward')) return;
+        if (document.activeElement === document.body) {
+          const link = [...document.querySelectorAll<HTMLAnchorElement>('main a')].find(item => item.getAttribute('href') === href);
+          link?.focus({ preventScroll: true });
+        }
+        const {returnToProject, ...rest} = history.state;
+        history.replaceState(rest, '');
+      });
+    </script>
   </body>
 </html>

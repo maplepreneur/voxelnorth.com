@@ -1,0 +1,39 @@
+---
+import Search from '@lucide/astro/icons/search';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Check from '@lucide/astro/icons/check';
+import Label from './Label.astro';
+---
+<section class="mx-auto grid w-[88%] max-w-studio items-center gap-9 pt-16 lg:grid-cols-[2fr_3fr] lg:gap-12 lg:pt-24" id="example">
+  <div>
+    <Label>Sample website · Newmarket</Label>
+    <h2 class="mt-5 text-4xl leading-[1.04] font-semibold tracking-[-.045em] text-balance md:text-5xl xl:text-6xl">A leaning fence. A phone in hand.</h2>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-base-content/80">A homeowner searches for a local repair. They land on a page that names their town, describes the job and asks how to reach them.</p>
+    <p class="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-base-content/80">At handover, Chris shows the owner how to update service areas, recent job photos and hours in Webflow.</p>
+    <a class="mt-7 inline-flex items-center gap-3 py-2 font-semibold underline-offset-4 hover:underline" href="/business-automation#example">
+      Follow the request <ArrowRight size={18} class="text-secondary" aria-hidden="true" />
+    </a>
+  </div>
+  <figure class="grid justify-items-center overflow-hidden bg-base-200 px-4 pt-8 sm:pt-12">
+    <div class="w-full max-w-[21rem] rounded-t-[2.7rem] border-7 border-b-0 border-neutral bg-base-100 px-5 pt-4 pb-9 shadow-2xl sm:px-7">
+      <div aria-hidden="true" class="mx-auto mb-6 h-2 w-16 rounded-field bg-neutral"></div>
+      <div class="flex items-center gap-2 border-b border-base-300 pb-4 text-sm font-medium">
+        <Search size={17} aria-hidden="true" class="shrink-0" /> Fence repair Newmarket
+      </div>
+      <svg viewBox="0 0 280 119" class="mt-5 w-full bg-base-200 text-neutral" fill="none" aria-hidden="true">
+        <circle cx="218" cy="42" r="28" class="fill-primary"/>
+        <path d="M0 92H280M0 68H280" stroke="currentColor" stroke-width="7" />
+        {Array.from({length: 10}, (_, n) => (
+          <path d="M0 119V56l10 -9 10 9V119Z" fill="currentColor" transform={'translate(' + (4 + 28 * n) + ' 0) rotate(' + ([3,4].includes(n) ? -12 : 0) + ' 10 119)'} />
+        ))}
+      </svg>
+      <p class="mt-5 text-3xl leading-[1.07] font-semibold tracking-tight">Fence &amp; gate repair</p>
+      <p class="mt-2 text-base-content/75">Post replacement and gate repairs in Newmarket and Aurora.</p>
+      <div class="mt-6 border-t border-base-300 pt-5">
+        <p class="flex items-center gap-2 text-lg font-semibold"><Check class="shrink-0 text-secondary" size={19} aria-hidden="true" /> Quote requested</p>
+        <p class="mt-1 text-sm leading-relaxed">Two leaning posts · Newmarket<br />Preferred contact · Phone</p>
+      </div>
+    </div>
+    <figcaption class="sr-only">A sample mobile search, service page and quote request for a fence repair.</figcaption>
+  </figure>
+</section>

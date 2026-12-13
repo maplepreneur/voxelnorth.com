@@ -1,0 +1,93 @@
+---
+import mark from '../assets/SVG/Light/Voxel North - Icon - Light.svg?url';
+---
+<!-- The browser checks this opt-in before an external stylesheet may have loaded. -->
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+</style>
+<script define:vars={{ mark }}>
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Only carry project art into its own case study. A second listing can contain
+  // the same art far below the fold, which would otherwise fly across the page.
+  function shareProject(transition, otherURL) {
+    if (!otherURL) return false;
+    const pages = [location, new URL(otherURL)];
+    if (pages.some(page => page.hash === '#process')) return false;
+    const paths = pages.map(page => page.pathname.replace(/(?:\.html|\/)$/, '') || '/');
+    const artwork = [...document.querySelectorAll('[data-project-art]')].filter(el => {
+      const detail = el.dataset.projectArt;
+      const indexes = detail.startsWith('/work/') ? ['/', '/work'] : ['/', '/work', '/products', '/web-app-development'];
+      return paths.includes(detail) && paths.some(path => indexes.includes(path));
+    });
+    for (const el of artwork) el.style.viewTransitionName = el.dataset.artName;
+    if (artwork.length) transition.finished.then(() => {
+      for (const el of artwork) el.style.removeProperty('view-transition-name');
+    });
+    return artwork.length > 0;
+  }
+
+  window.addEventListener('pageswap', event => {
+    if (!event.viewTransition || reduced.matches) return;
+    shareProject(event.viewTransition, event.activation?.entry?.url);
+  });
+
+  window.addEventListener('pagereveal', async event => {
+    const transition = event.viewTransition;
+    if (!transition) return;
+    const activation = 'navigation' in window ? window.navigation?.activation : undefined;
+    const from = activation?.from;
+    if (reduced.matches || activation?.navigationType === 'reload' || !('pseudoElement' in KeyframeEffect.prototype)) {
+      transition.skipTransition();
+      return;
+    }
+    const project = shareProject(transition, from?.url || document.referrer);
+    // An immediate second navigation may already have cancelled this one.
+    try { await transition.ready; } catch { return; }
+    const backwards = from && from.index > activation.entry.index;
+    const duration = project ? 360 : backwards ? 420 : 540;
+    const animate = (pseudoElement, frames) => root.animate(frames, {
+      pseudoElement, duration, fill: 'both', easing: 'cubic-bezier(.37,0,.5,1)'
+    });
+    if (project) {
+      // Leave the browser in charge of the shared title and artwork.
+      animate('::view-transition-old(root)', [{ opacity: 1 }, { opacity: 0, filter: 'blur(4px)' }]);
+      animate('::view-transition-new(root)', [{ opacity: 0, filter: 'blur(4px)' }, { opacity: 1 }]);
+      return;
+    }
+
+    // Two angled edges reveal the studio mark between the actual page snapshots.
+    // No link interception, timer or blocking overlay.
+    const curtain = (x, left) => {
+      const edge = backwards ? 100 - x : x;
+      const side = left !== !!backwards ? 0 : 100;
+      const slant = backwards ? -6 : 6;
+      return 'polygon(' + side + '% 0, ' + (edge + slant) + '% 0, ' +
+        (edge - slant) + '% 100%, ' + side + '% 100%)';
+    };
+    const background = {
+      backgroundImage: 'url("' + mark + '")',
+      backgroundColor: 'var(--color-neutral)',
+      backgroundRepeat: 'no-repeat'
+    };
+    const positions = backwards ? ['60%', '40%'] : ['40%', '60%'];
+    animate('::view-transition', [
+      { ...background, backgroundSize: '52px auto', backgroundPosition: positions[0] + ' 50%' },
+      { ...background, backgroundSize: '76px auto', backgroundPosition: '50% 50%' },
+      { ...background, backgroundSize: '52px auto', backgroundPosition: positions[1] + ' 50%' }
+    ]);
+    animate('::view-transition-old(root)', [
+      { clipPath: curtain(-7, false), opacity: 1, filter: 'blur(0)' },
+      { clipPath: curtain(107, false), opacity: 1, filter: 'blur(4px)', offset: .48 },
+      { clipPath: curtain(107, false), opacity: 0 }
+    ]);
+    animate('::view-transition-new(root)', [
+      { clipPath: curtain(-7, true), opacity: 0 },
+      { clipPath: curtain(-7, true), opacity: 1, filter: 'blur(4px)', offset: .52 },
+      { clipPath: curtain(107, true), opacity: 1, filter: 'blur(0)' }
+    ]);
+  });
+</script>

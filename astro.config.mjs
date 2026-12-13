@@ -13,7 +13,14 @@ const { PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV || 'production', proces
 export default defineConfig({
   site: PUBLIC_SITE_URL || 'http://localhost:4321',
   build: { format: 'file' },
-  trailingSlash: 'never',
+  // Let the adapter emit both spellings of legacy redirects. Canonicals stay extensionless.
+  trailingSlash: 'ignore',
+  redirects: {
+    '/work/urroz': '/about#partnership',
+    '/work/urroz.html': '/about#partnership',
+    '/work/membase': '/products/membase',
+    '/work/membase.html': '/products/membase',
+  },
   session: false,
   adapter: cloudflare(),
   integrations: [vue(), sitemap()],
