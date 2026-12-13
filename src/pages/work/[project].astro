@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 interface Props { project: CollectionEntry<'work'> }
 const { project } = Astro.props;
-const { title, role, summary, url, testimonial, credits, cover, socialImage, status } = project.data;
+const { title, role, summary, lead, url, testimonial, credits, cover, socialImage, status } = project.data;
 const isStore = cover === 'storefront';
 const { Content } = await render(project);
 ---
@@ -34,9 +34,9 @@ const { Content } = await render(project);
             <div class="mt-5 text-primary"><Label>{role}</Label></div>
           </div>
           <div>
-            <p class="max-w-xl text-lg leading-relaxed text-pretty text-base-content/85 md:text-xl">{summary}</p>
+            <p class="max-w-xl text-lg leading-relaxed text-pretty text-base-content/85 md:text-xl">{lead ?? summary}</p>
             <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
-              {isStore && <a href="#promotions" class="py-2 text-primary hover:underline">See the editable banner</a>}
+              {isStore && <a href="#build" class="py-2 text-primary hover:underline">Explore the build</a>}
               {url && <a class="inline-flex items-center gap-2 py-2 hover:underline" href={url}>Visit {title} <ArrowUpRight size={17} /></a>}
             </div>
           </div>

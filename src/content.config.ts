@@ -15,6 +15,7 @@ const work = defineCollection({
     socialImage: z.string(),
     service: z.string(),
     summary: z.string(),
+    lead: z.string().optional(),
     url: z.url().optional(),
     testimonial: z.object({ quote: z.string(), author: z.string() }).optional()
   })

@@ -4,42 +4,49 @@ import StoreLanguages from './StoreLanguages.astro';
 import Action from './Action.astro';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 ---
-<section class="mx-auto grid w-[88%] max-w-studio gap-8 py-16 md:grid-cols-[42%_1fr] md:gap-[8%] lg:py-24">
+<section id="build" class="mx-auto grid w-[88%] max-w-studio gap-8 py-16 md:grid-cols-[42%_1fr] md:gap-[8%] lg:py-24">
   <div>
-    <Label>The brief</Label>
-    <h2 class="mt-5 text-chapter leading-[1.07] font-semibold tracking-[-.045em] text-balance">A store for both sides of the counter.</h2>
+    <Label>Custom theme development</Label>
+    <h2 class="mt-5 text-chapter leading-[1.07] font-semibold tracking-[-.045em] text-balance">From Figma layouts to a live catalogue.</h2>
   </div>
   <div class="space-y-5 text-lg leading-relaxed text-pretty md:text-xl"><slot /></div>
 </section>
-<section id="promotions" data-theme="carbon" class="bg-neutral text-base-content">
+<section data-theme="carbon" class="bg-neutral text-base-content">
   <div class="mx-auto w-[88%] max-w-studio py-16 lg:py-25">
     <div class="grid items-end gap-6 md:grid-cols-2 md:gap-12">
       <div>
-        <div class="text-primary"><Label>Merchant controls</Label></div>
-        <h2 class="mt-5 max-w-xl text-chapter leading-[1.06] font-semibold tracking-[-.05em] text-balance">A new offer, right on time.</h2>
+        <div class="text-primary"><Label>Responsive components</Label></div>
+        <h2 class="mt-5 max-w-xl text-chapter leading-[1.06] font-semibold tracking-[-.05em] text-balance">How the layout changes on a phone.</h2>
       </div>
-      <div class="max-w-xl text-lg leading-relaxed text-pretty text-base-content/85">
-        <p>When a promotion ends, the next offer needs to go up right away. Chris built an editable sale banner so the FoodCycler team can change that message themselves, without touching theme code.</p>
-        <a class="mt-4 inline-flex items-center gap-3 py-2 font-semibold text-primary hover:underline" href="/contact?service=shopify">Discuss a custom Shopify feature <ArrowRight size={18}/></a>
-      </div>
+      <p class="max-w-xl text-lg leading-relaxed text-pretty text-base-content/85">The homepage opens with a kitchen video. Moving from a wide desktop screen to a tall phone screen changes the crop, the space for the headline and where the two shopping links fit.</p>
     </div>
-    <figure class="mt-10">
-      <picture>
-        <source media="(max-width: 639px)" srcset="/foodcycler/home-mobile.webp" width="780" height="1688" />
-        <img class="mx-auto w-full rounded-box object-contain" loading="lazy" src="/foodcycler/home-desktop.webp" width="1600" height="1000" alt="FoodCycler’s holiday offer appears above the main navigation." />
-      </picture>
-      <figcaption class="mt-4 text-sm text-base-content/70">Shopper’s view · Canadian storefront, December 2026</figcaption>
-    </figure>
+    <div class="mt-10 grid items-start gap-10 md:grid-cols-[minmax(0,3.46fr)_minmax(0,1fr)] md:gap-6 lg:gap-9">
+      <figure>
+        <img src="/foodcycler/home-desktop.webp" width="1600" height="1000" loading="lazy" alt="The FoodCycler homepage with the full navigation above a kitchen video and two shopping links" class="h-auto w-full rounded-box object-contain" />
+        <figcaption id="promotions" class="mt-4 max-w-2xl leading-relaxed text-base-content/80">
+          <strong class="mb-1 block text-base-content">Desktop homepage</strong>
+          Both links fit side by side below the headline. The team can edit the sale banner above the navigation directly in Shopify.
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="/foodcycler/home-mobile.webp" width="780" height="1688" loading="lazy" alt="The FoodCycler homepage on a phone with a compact menu, taller video and stacked shopping links" class="mx-auto h-auto w-full max-w-72 rounded-box object-contain md:max-w-none" />
+        <figcaption class="mt-4 leading-relaxed text-base-content/80">
+          <strong class="mb-1 block text-base-content">Mobile homepage</strong>
+          The menu folds away and the links stack for easy tapping.
+        </figcaption>
+      </figure>
+    </div>
+    <p class="mt-8 border-t border-base-300 pt-5 text-sm text-base-content/70">FoodCycler Canada · Public storefront, December 2026</p>
   </div>
 </section>
 <StoreLanguages />
 <section class="mx-auto grid w-[88%] max-w-studio items-center gap-8 py-16 md:grid-cols-[42%_1fr] md:gap-[8%] lg:py-24">
   <div>
-    <Label>From Figma to Shopify</Label>
+    <Label>From design to launch</Label>
     <h2 class="mt-5 text-page leading-none font-semibold tracking-[-.065em]">One month<span class="text-secondary">.</span></h2>
   </div>
   <div>
-    <p class="max-w-xl text-lg leading-relaxed text-pretty md:text-xl">In one month, Urroz’s designs became a bilingual storefront with a custom theme and components the FoodCycler team could manage after handover.</p>
+    <p class="max-w-xl text-lg leading-relaxed text-pretty md:text-xl">Chris took the project from Urroz’s design files to a live Shopify store. He delivered the custom theme, FoodCycler’s requested features, English and French storefronts and search engine optimisation.</p>
     <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
       <Action href="/contact?service=shopify">Talk about my Shopify store</Action>
       <a class="inline-flex items-center gap-2 py-2 font-semibold hover:underline" href="/shopify">Explore Shopify services <ArrowRight size={18} class="text-secondary" /></a>

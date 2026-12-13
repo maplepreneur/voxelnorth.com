@@ -87,10 +87,10 @@ export const services: Service[] = [
     slug: 'shopify',
     name: 'Shopify stores',
     title: 'Shopify Store Development & Migrations in Canada',
-    summary: 'Shopify stores that help customers choose a product and let your team update offers, prices and collections.',
+    summary: 'Custom Shopify themes and store migrations that make it easy for customers to compare products and place an order.',
     additionalCosts: 'Shopify subscriptions, paid themes and apps are separate.',
-    pitch: 'Your next sale starts on your schedule.',
-    intro: 'You set the offer. Your team should be able to publish it. Voxel North builds custom Shopify themes and moves existing catalogues for retailers across Canada.',
+    pitch: 'A Shopify store built around your products.',
+    intro: 'We build custom themes, turn finished designs into working storefronts and move existing stores to Shopify. Your customers can find the right product, and your team can manage the catalogue.',
     ctaText: 'Talk about my Shopify store',
     ctaHeading: 'What would you like to change in your store?',
     examples: [
