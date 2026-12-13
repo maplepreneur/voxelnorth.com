@@ -13,13 +13,13 @@ import FAQ from '../components/FAQ.astro';
 import { services, priceLabel } from '../data/services';
 import brandPhoto from '../assets/phone.jpg';
 ---
-<Layout title="Web Design, Shopify, Software & Automation in Canada" description="Work directly with Chris Bishop in York Region, Ontario. Voxel North builds websites, Shopify stores, custom apps and automations for growing businesses across Canada.">
+<Layout title="Web Design, Shopify, Software & Automation in Canada" description="Based in York Region, Ontario, Voxel North builds websites, Shopify stores, custom apps and automations for growing businesses across Canada.">
   <section data-theme="carbon" class="relative isolate overflow-hidden bg-neutral text-neutral-content">
     <Backdrop />
     <div class="relative mx-auto grid w-[88%] max-w-studio items-center gap-5 pt-6 pb-12 md:grid-cols-[54%_46%] md:gap-0 md:py-12 lg:py-16">
       <Compass />
       <div class="relative @container">
-        <div class="text-primary"><Label>Chris Bishop · York Region, ON</Label></div>
+        <div class="text-primary"><Label>York Region, Ontario</Label></div>
         <h1 class="my-5 text-opening leading-[1.018] font-semibold tracking-[-.06em] sm:my-7">
           <span class="block overflow-hidden pb-[.09em]"><span data-line class="block">What happens</span></span>
           <span class="-mt-[.09em] block overflow-hidden pb-[.09em]"><span data-line class="block">after <span class="text-primary">the click?</span></span></span>
@@ -54,17 +54,17 @@ import brandPhoto from '../assets/phone.jpg';
       <img src={brandPhoto.src} alt="The Voxel North compass designed by Urroz on a phone" loading="lazy" width={brandPhoto.width} height={brandPhoto.height} class="aspect-[5/4] w-full rounded-box object-cover" />
       <div>
         <Label>Behind Voxel North</Label>
-        <h2 class="mt-5 text-section leading-[1.05] font-semibold tracking-[-.05em]">I’m Chris Bishop.</h2>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-pretty">I grew up in Markham and started Voxel North here in York Region. When you get in touch, you’ll talk to the person who’ll build your project and support it after launch.</p>
-        <a href="/about" class="mt-5 inline-flex items-center gap-3 py-2 font-semibold hover:underline">How I work <ArrowRight size={18} class="text-secondary" /></a>
+        <h2 class="mt-5 text-section leading-[1.05] font-semibold tracking-[-.05em] text-balance">Let’s meet in York Region.</h2>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-pretty">Bring a finished design or a problem you’d like to solve. We’ll sit down with you in person or online, talk through what you need and put together the right team for the job.</p>
+        <a href="/about" class="mt-5 inline-flex items-center gap-3 py-2 font-semibold hover:underline">About our studio <ArrowRight size={18} class="text-secondary" /></a>
       </div>
     </div>
   </section>
   <FAQ questions={[
-    ['Where do you work?', 'I’m based near East Gwillimbury, Ontario. I meet local clients in York Region and work remotely across Canada. International enquiries are welcome too.'],
+    ['Where do you work?', 'We’re based near East Gwillimbury, Ontario. We meet local clients in York Region and work remotely across Canada. International enquiries are welcome too.'],
     ['What does a website cost?', 'Webflow projects start at ' + priceLabel(services[0]).replace(/^From /, '') + ' CAD. The number of pages, booking tools and integrations shape the final quote.'],
-    ['Can you help with an existing store?', 'Yes. I can review a Shopify setup, build a section your team can edit or connect your store to the tools you already use.'],
-    ['Do you offer support after launch?', 'Care and Growth cover ongoing website maintenance. Web apps require Care or higher, plus hosting. I quote ongoing support for custom automations separately.']
+    ['Can you help with an existing store?', 'Yes. We can review your Shopify setup, build a section your team can edit or connect your store to the tools you already use.'],
+    ['Do you offer support after launch?', 'Care and Growth cover ongoing website maintenance. Web apps require Care or higher, plus hosting. We quote ongoing support for custom automations separately.']
   ]} />
 </Layout>
 <script>

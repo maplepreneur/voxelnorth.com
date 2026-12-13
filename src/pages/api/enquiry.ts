@@ -35,7 +35,7 @@ export const POST: APIRoute = async ({ request, url }) => {
   if (!result.success) return fail(400, 'Please check your name, email, service and project description.');
 
   const secret = (env as Env & { TURNSTILE_SECRET?: string }).TURNSTILE_SECRET;
-  if (!siteKey || !secret || !email || !sender) return fail(503, 'Online enquiries are unavailable. Please email me directly.');
+  if (!siteKey || !secret || !email || !sender) return fail(503, 'Online enquiries are unavailable. Please email us directly.');
   const data = result.data;
   const service = interests.find(item => item.value === data.interest)!;
   try {
@@ -62,6 +62,6 @@ export const POST: APIRoute = async ({ request, url }) => {
     console.info('enquiry_sent', { service: service.value.split(':')[0] });
     return Response.json({ sent: true });
   } catch {
-    return fail(502, 'Delivery failed. Please try again or email me directly.');
+    return fail(502, 'Delivery failed. Please try again or email us directly.');
   }
 };

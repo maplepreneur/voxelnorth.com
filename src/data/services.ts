@@ -35,7 +35,7 @@ export const webApps: Service = {
   recurringCosts: appCosts,
   additionalCosts: appCosts,
   pitch: 'When a spreadsheet stops working.',
-  intro: 'A job changes hands and someone has to chase an update. Voxel North builds custom web apps that put the history, owner and next action in one place.',
+  intro: 'A job changes hands and someone has to chase an update. We build custom web apps that put the history, owner and next action in one place.',
   ctaText: 'Discuss my app',
   ctaHeading: 'Where does your team lose track of a task?',
   examples: [
@@ -49,10 +49,10 @@ export const webApps: Service = {
     audience: 'For businesses that need a custom application from design through launch.',
     features: ['Workflow planning and interface design', 'Responsive front end, server and database', 'User accounts, permissions and integrations as needed', 'Testing and deployment']
   }],
-  terms: `${appCosts} I’ll estimate hosting based on usage and storage before you commit.`,
+  terms: `${appCosts} We’ll estimate hosting costs based on usage and storage before you commit.`,
   questions: [
     ['What affects the build price?', 'The number of workflows, user roles, integrations and any existing data we need to move determine the scope of the build.'],
-    ['What happens after launch?', 'Your monthly plan covers routine maintenance and uptime checks. I quote new features separately.']
+    ['What happens after launch?', 'Your monthly plan covers routine maintenance and uptime checks. We quote new features separately.']
   ]
 };
 
@@ -64,13 +64,13 @@ export const services: Service[] = [
     summary: 'Webflow websites that help customers find the right service, book a visit or ask for a quote on their phone.',
     additionalCosts: 'Webflow hosting, paid tools and copywriting are separate.',
     pitch: 'Make the first enquiry easy.',
-    intro: 'Someone finds your business on their phone. Can they tell if you cover their area, see what you offer and ask for a quote? Voxel North designs Webflow websites around those decisions.',
+    intro: 'Someone finds your business on their phone. Can they tell if you cover their area, see what you offer and ask for a quote? We design Webflow websites around those decisions.',
     ctaText: 'Plan my website',
     ctaHeading: 'What should a customer be able to do on your site?',
     examples: [
       ['Get found locally', 'Give each core service a place in search results with clear page titles, fast images and helpful local information.'],
       ['Turn visits into enquiries', 'Put the phone number, quote form or appointment calendar where customers need it, especially on mobile.'],
-      ['Own your content', 'I’ll walk you through updating services, photos and opening hours in Webflow at handover.']
+      ['Own your content', 'At handover, we’ll show you how to update your services, photos and opening hours in Webflow.']
     ],
     packages: [
       { name: 'Starter', price: 1500, audience: 'For a local business getting online.', features: ['Up to 5 pages', 'Contact form', 'Mobile layout and search basics'] },
@@ -79,7 +79,7 @@ export const services: Service[] = [
     ],
     terms: 'Each build includes launch help and a Webflow walkthrough. Hosting, paid tools and copywriting are separate.',
     questions: [
-      ['Can you rebuild my current site?', 'Yes. I’ll review your existing pages, plan which URLs to keep and set up redirects for pages that move.'],
+      ['Can you rebuild my current site?', 'Yes. We’ll review your existing pages, plan which URLs to keep and set up redirects for pages that move.'],
       ['What do I need before we start?', 'Bring your logo, photos, service details and examples of sites you like. We can scope additional content work together.']
     ]
   },
@@ -105,9 +105,9 @@ export const services: Service[] = [
     ],
     terms: 'Extra products are $150 per batch of 25. You supply product details and photos. Shopify subscriptions, paid themes and apps are separate. Migration scope depends on your current store.',
     questions: [
-      ['Can I sell in more than one language?', 'Yes. We’ll decide which pages and product details need translation, then set the language and currency options for each market. I’ll quote the work for your catalogue.'],
+      ['Can I sell in more than one language?', 'Yes. We’ll identify which pages and product details need translation and quote the work for your catalogue. We’ll set up language and currency options for each market.'],
       ['Can I keep using my current domain?', 'Yes. We’ll check your domain settings and plan the cutover once your checkout and shipping options have been tested.'],
-      ['Can you work on a store that’s already live?', 'Yes. I can quote a theme update, a new product template or an integration separately.']
+      ['Can you work on a store that’s already live?', 'Yes. We can quote a theme update, a new product template or an integration separately.']
     ]
   },
   {
@@ -117,7 +117,7 @@ export const services: Service[] = [
     summary: 'Connect your forms, sales tools and calendars so a new request gets to the right person with a reminder to follow up.',
     additionalCosts: 'Tool subscriptions and ongoing support are quoted separately.',
     pitch: 'One request. No retyping.',
-    intro: 'When a quote request lands in an inbox, someone still has to enter the lead, assign the job and remember to call. Voxel North connects the tools that handle those steps.',
+    intro: 'When a quote request lands in an inbox, someone still has to enter the lead, assign the job and remember to call. We connect the tools that handle those steps.',
     ctaText: 'Describe a workflow',
     ctaHeading: 'Which task keeps landing back on your desk?',
     examples: [
@@ -126,9 +126,9 @@ export const services: Service[] = [
       ['Reporting and data entry', 'Sync spreadsheet rows with business software and send a weekly summary of outstanding jobs.']
     ],
     packages: [],
-    terms: 'I quote each workflow based on the tools involved, the steps to automate and how often it runs. I’ll identify subscription costs and ongoing support separately.',
+    terms: 'We base your quote on the tools involved, the steps to automate and how often the workflow runs. We list subscription costs and ongoing support separately.',
     questions: [
-      ['Will I need to switch tools?', 'I’ll check the integrations and permissions available in your existing software first. Any new subscriptions are part of the proposal.'],
+      ['Will I need to switch tools?', 'We’ll check the integrations and permissions in your current software first. If you need any new subscriptions, we’ll include them in the proposal.'],
       ['What happens if a step fails?', 'We’ll agree on alerts, a manual fallback and who handles exceptions before the workflow goes live.']
     ]
   },
@@ -140,22 +140,22 @@ export const services: Service[] = [
     summary: 'Monthly content updates, uptime checks and support for Webflow sites, Shopify stores and custom web apps.',
     additionalCosts: 'Extra work and automation support are quoted separately.',
     pitch: 'Keep the details current.',
-    intro: 'Holiday hours change. A booking link moves. Your website needs someone to catch the small things customers rely on. Work directly with Chris Bishop on a monthly support plan.',
+    intro: 'Holiday hours change. A booking link moves. Our monthly support plans help you keep the details your customers rely on up to date.',
     ctaText: 'Discuss monthly support',
     ctaHeading: 'What needs regular attention on your site?',
     examples: [
       ['Keep content fresh', 'Send new hours, service photos or product updates for the next round of edits.'],
       ['Check the essentials', 'Monitor uptime and catch small issues with page speed, search visibility and links.'],
-      ['Protect your enquiry flow', 'With Growth, I test forms or booking links and send a short monthly summary of what changed.']
+      ['Protect your enquiry flow', 'With Growth, we test forms or booking links and send a short monthly summary of what changed.']
     ],
     packages: [
       { name: 'Care', price: carePrice, audience: 'For sites with occasional changes.', features: ['Routine updates and uptime checks', 'Minor SEO and speed fixes', 'About 1 hour of content edits per month'] },
       { name: 'Growth', price: 250, audience: 'For active websites and stores.', features: ['Everything in Care', 'About 2 hours of edits per month in total', 'Form or booking checks', 'Short monthly summary'] }
     ],
-    terms: 'Monthly plans cover Webflow, Shopify and custom web apps. Web apps require Care or higher, plus separate hosting. I’ll confirm response times and edit allowances with you. Extra work and automation support are quoted separately.',
+    terms: 'Monthly plans cover Webflow, Shopify and custom web apps. Web apps require Care or higher, plus separate hosting. We’ll confirm response times and edit allowances with you. Extra work and automation support are quoted separately.',
     questions: [
-      ['Do you support sites built by someone else?', 'Yes. I’ll review the current setup and any outstanding fixes before recommending a plan.'],
-      ['Can I add a new page or feature?', 'Send the details and I’ll confirm what fits within your edit allowance. Larger additions get a separate estimate before work starts.']
+      ['Do you support sites built by someone else?', 'Yes. We’ll review the current setup and any outstanding fixes before recommending a plan.'],
+      ['Can I add a new page or feature?', 'Send us the details and we’ll confirm what fits within your edit allowance. Larger additions get a separate estimate before work starts.']
     ]
   }
 ];

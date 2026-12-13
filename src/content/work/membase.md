@@ -1,7 +1,7 @@
 ---
 title: Membase
 role: SaaS co-founder · In development
-summary: I co-founded Membase to help membership organizations manage renewals, payments and event registration in one place.
+summary: We’re building Membase to help membership organizations manage renewals, payments and event registration in one place.
 url: https://www.membase.ca/
 service: web-app-development
 ---

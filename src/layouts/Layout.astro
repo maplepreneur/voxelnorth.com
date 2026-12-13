@@ -14,6 +14,7 @@ interface Props {
   title: string;
   description: string;
   service?: Service;
+  founder?: { name: string; profile: string };
   noindex?: boolean;
   cta?: boolean;
   ctaHref?: string;
@@ -21,7 +22,7 @@ interface Props {
   ctaText?: string;
   socialImage?: string;
 }
-const { title, description, service, noindex, cta = true, ctaHeading = 'What would you like to build?', ctaText = 'Start a project', ctaHref = service ? '/contact?service=' + service.slug : '/contact', socialImage = '/social.png' } = Astro.props;
+const { title, description, service, founder, noindex, cta = true, ctaHeading = 'What would you like to build?', ctaText = 'Start a project', ctaHref = service ? '/contact?service=' + service.slug : '/contact', socialImage = '/social.png' } = Astro.props;
 const home = Astro.site!.href;
 const canonical = new URL(pagePath(Astro.url), home).href;
 const section = pagePath(Astro.url).match(/^\/(work|products)\//)?.[1];
@@ -31,8 +32,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { ...org, '@type': 'Organization', name: 'Voxel North', url: home,
-      founder: { '@type': 'Person', name: 'Chris Bishop', url: new URL('/about', home).href,
-        sameAs: 'https://www.linkedin.com/in/maplepreneur/' },
+      founder: founder && { '@type': 'Person', name: founder.name, url: canonical, sameAs: founder.profile },
       logo: new URL(logo, home).href, email: email || undefined, areaServed: areas },
     ...(service ? [{ '@type': 'Service', name: service.name, provider: org,
       url: canonical, areaServed: areas, description: service.summary }] : []),
@@ -79,7 +79,7 @@ const analytics = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
         <Backdrop />
         <div class="relative mx-auto flex w-[88%] max-w-studio flex-wrap items-center justify-between gap-8 py-17 md:py-24">
           <div class="max-w-3xl">
-            <div class="text-primary"><Label>Work with Chris</Label></div>
+            <div class="text-primary"><Label>Work with Voxel North</Label></div>
             <h2 class="mt-5 text-section leading-[1.05] font-semibold tracking-[-.05em] text-balance">{ctaHeading}</h2>
           </div>
           <Action href={ctaHref}>{ctaText}</Action>

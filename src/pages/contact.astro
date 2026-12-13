@@ -10,33 +10,33 @@ import { budgets, interests, siteKey, sender } from '../data/enquiry';
 const online = Boolean(siteKey && email && sender);
 const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download project brief';
 ---
-<Layout title="Start a Project with Chris Bishop" description="Talk to Chris Bishop about your website, Shopify store, custom software or automation. Based in York Region and working with growing businesses across Canada." cta={false}>
+<Layout title="Start a Project" description="Talk to our team about your website, Shopify store, custom software or automation. We’re based in York Region and work with businesses across Canada." cta={false}>
   <section data-theme="carbon" class="relative isolate bg-neutral text-neutral-content">
     <Backdrop />
     <div class="relative mx-auto grid w-[88%] max-w-studio items-start gap-9 py-11 sm:py-16 lg:grid-cols-[4fr_6fr] lg:gap-16 lg:py-22 xl:gap-24">
       <div class="lg:pt-6">
         <div class="text-primary"><Label>Start a project</Label></div>
-        <h1 class="mt-5 max-w-xl text-[2.75rem] leading-[1.02] font-semibold tracking-[-.055em] text-balance sm:text-6xl xl:text-7xl">Tell me what you’re building<span class="text-primary">.</span></h1>
+        <h1 class="mt-5 max-w-xl text-[2.75rem] leading-[1.02] font-semibold tracking-[-.055em] text-balance sm:text-6xl xl:text-7xl">Tell us what you’re building<span class="text-primary">.</span></h1>
         <p class="mt-5 max-w-lg text-lg leading-relaxed text-pretty text-base-content/85 lg:mt-8 lg:text-xl">
-          I’m Chris Bishop. {email
-            ? 'Send me a few lines about your project. I’ll review your needs and budget, then email you to arrange a conversation.'
-            : 'Tell me about your project on LinkedIn. You can also prepare a short brief below to share with me.'}
+          {email
+            ? 'A few lines are enough to get started. We’ll review your needs and budget, then email you to arrange a conversation.'
+            : 'Send us a quick note on LinkedIn or use the form to put together a short project brief.'}
         </p>
         {email ? <a class="mt-5 inline-flex max-w-full items-center gap-3 py-2 font-semibold underline-offset-4 hover:underline lg:text-lg" href={'mailto:' + email}>
           <Mail size={21} class="shrink-0 text-primary" aria-hidden="true" /><span class="break-all">{email}</span>
         </a> : <a class="mt-4 inline-flex items-center gap-3 border-b border-primary py-1 text-lg font-semibold" href="https://www.linkedin.com/in/maplepreneur/">
-          Find Chris on LinkedIn <ArrowUpRight size={19} class="text-primary" aria-hidden="true" />
+          Get in touch on LinkedIn <ArrowUpRight size={19} class="text-primary" aria-hidden="true" />
         </a>}
         <p class="mt-5 max-w-md border-t border-base-content/20 pt-5 leading-relaxed text-base-content/75 lg:mt-10 lg:pt-7">
-          I’m based in York Region, Ontario, and work with businesses across Canada. International enquiries are welcome.
+          We’re based in York Region, Ontario, and work with businesses across Canada. International enquiries are welcome.
         </p>
       </div>
       <div data-theme="paper" class="min-w-0 bg-base-100 px-5 py-7 text-base-content sm:p-10 xl:p-12">
         <form method="post" action="/api/enquiry" id="enquiry" data-email={email} data-online={String(online)} class="grid min-w-0 gap-x-5 gap-y-6 sm:grid-cols-2">
           {!online && <p class="border-l-2 border-primary pl-4 leading-relaxed sm:col-span-2">
             {email
-              ? 'This form opens a draft in your email app. Send the draft there to reach me.'
-              : 'The download stays on your device. Share it with me on LinkedIn when you’re ready.'}
+              ? 'This form opens a draft in your email app. Send it from there to reach our team.'
+              : 'The download stays on your device. Share it with us on LinkedIn when you’re ready.'}
           </p>}
           <label class="grid min-w-0 gap-2 font-medium">What do you need?
             <select class="select h-12 w-full min-w-0 border-base-content/45 text-base font-normal" name="interest" required>
@@ -53,7 +53,7 @@ const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download 
             {priceLabel(webApps)} CAD. {webApps.terms}
           </p>
           <div class="sm:col-span-2">
-            <label for="project" class="font-medium">Tell me about your project</label>
+            <label for="project" class="font-medium">Tell us about your project</label>
             <p id="project-hint" class="mt-1 mb-3 text-base-content/75">What would you like customers or your team to be able to do?</p>
             <textarea id="project" class="textarea block min-h-32 w-full border-base-content/45 text-base" name="message" aria-describedby="project-hint" maxlength="4000" required></textarea>
           </div>
@@ -75,7 +75,7 @@ const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download 
             </div>
           </details>
           <div class="space-y-5 sm:col-span-2">
-            <p class="text-sm leading-relaxed text-base-content/75">I’ll use what you send to respond to your enquiry. <a class="link underline-offset-4" href="/privacy">Privacy policy</a></p>
+            <p class="text-sm leading-relaxed text-base-content/75">We’ll use these details to respond to your enquiry. <a class="link underline-offset-4" href="/privacy">Privacy policy</a></p>
             {online && <>
               <div class="cf-turnstile" data-sitekey={siteKey} data-action="enquiry" data-size="flexible"></div>
               <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -83,7 +83,7 @@ const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download 
             <noscript>Enable JavaScript to use this form.</noscript>
             <div id="enquiry-error" hidden role="alert" tabindex="-1" class="border-l-2 border-error py-1 pl-4 font-medium text-error">
               <p></p>
-              {email && <a class="link mt-2 inline-block underline-offset-4" href={'mailto:' + email}>Email Chris directly</a>}
+              {email && <a class="link mt-2 inline-block underline-offset-4" href={'mailto:' + email}>Email us directly</a>}
             </div>
             <button type="submit" disabled class="btn btn-primary h-13 max-w-full gap-3 px-5 text-base">
               <span>{action}</span> <ArrowUpRight size={19} aria-hidden="true" />
@@ -94,7 +94,7 @@ const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download 
         <div id="sent" hidden tabindex="-1" aria-labelledby="sent-title">
           <Check class="text-secondary" size={40} aria-hidden="true" />
           <h2 id="sent-title" class="mt-5 text-4xl font-semibold tracking-tight">Thanks for getting in touch.</h2>
-          <p class="mt-4 text-lg">Your enquiry has been sent. I’ll reply to the email address you provided.</p>
+          <p class="mt-4 text-lg">Your enquiry has been sent. We’ll reply to the email address you provided.</p>
           <a href="/" class="btn btn-neutral mt-6">Back to home</a>
         </div>
       </div>
@@ -117,7 +117,7 @@ const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download 
   const defaultHint = hint.textContent;
   const prompts: Record<string, string> = {
     'web-design': 'What should someone be able to find, book or request on your website?',
-    'shopify': 'What do you sell? Tell me about your designs, your current store or any features your customers need.',
+    'shopify': 'What do you sell? Tell us about your designs, your current store or any features your customers need.',
     'web-app-development': 'Where does your team lose track of a task? Leave out private client or patient details.',
     'business-automation': 'Which task do you repeat, and which tools do you use to get it done?',
     'website-maintenance': 'What runs your site today, and which updates or checks would you like help with?'
@@ -165,7 +165,7 @@ const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download 
       data.set('interest', interest.selectedOptions[0].text);
       const brief = [...data].map(([field, value]) => field + ': ' + value).join('\n');
       if (recipient) {
-        status.textContent = 'Your enquiry is still a draft. Send it in your email app or email me directly.';
+        status.textContent = 'Your enquiry is still a draft. Send it in your email app or email us directly.';
         location.href = 'mailto:' + recipient + '?subject=Project%20enquiry&body=' + encodeURIComponent(brief);
       } else {
         const link = document.createElement('a');
@@ -185,7 +185,7 @@ const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download 
       const response = await fetch(form.action, { method: 'POST', body: data });
       const result = await response.json() as { sent?: boolean; error?: string };
       if (!response.ok || result.sent !== true) {
-        showError(result.error || 'Unable to send. Please try again or email me directly.');
+        showError(result.error || 'Unable to send. Please try again or email us directly.');
         return;
       }
       form.hidden = true;
@@ -194,7 +194,7 @@ const action = online ? 'Send enquiry' : email ? 'Open email draft' : 'Download 
       sent.focus();
       form.reset();
     } catch {
-      showError('Couldn’t confirm delivery. Please check your connection or email me directly.');
+      showError('Couldn’t confirm delivery. Please check your connection or email us directly.');
     } finally {
       submit.disabled = false;
       form.removeAttribute('aria-busy');
