@@ -9,7 +9,7 @@ const Heading = showFounders ? 'h2' : 'h3';
 ---
 <div class="grid gap-12 md:grid-cols-2 md:gap-6 lg:gap-9">
   {products.map(product => (
-    <article class="card group relative min-w-0 gap-5">
+    <article class="card group relative min-w-0 gap-5 md:row-span-2 md:grid md:grid-rows-subgrid">
       <ProductStage product={product.slug} loading={showFounders ? 'eager' : 'lazy'} />
       <div class="card-body gap-3 p-0 [&>p]:grow-0">
         <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs font-semibold tracking-[.08em] uppercase">

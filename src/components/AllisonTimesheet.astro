@@ -1,0 +1,36 @@
+---
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import Check from '@lucide/astro/icons/check';
+import Clock from '@lucide/astro/icons/clock';
+
+interface Props { scene: number }
+const { scene } = Astro.props;
+const north = 24;
+const south = scene === 0 ? 16 : 15;
+const reviewing = scene === 1;
+---
+<div class="flex flex-wrap items-center justify-between gap-1 border-b border-base-300 px-4 py-3 text-xs font-medium @sm:px-7 @sm:py-4 @sm:text-sm">
+  <span class="flex items-center gap-2"><CalendarDays size={16} class="text-primary" /> Weekly hours</span>
+  <span>Jamie Park</span>
+</div>
+<div class="space-y-4 px-4 py-4 tabular-nums @sm:space-y-5 @sm:px-7 @sm:py-6">
+  <div class="flex items-center justify-between">
+    <span>North site</span>
+    <strong>{north} h</strong>
+  </div>
+  <div class="flex items-center justify-between">
+    <span>South site</span>
+    <span class="flex items-center gap-2">
+      {reviewing && <s class="text-base-content/65">16 h</s>}
+      <strong class:list={[reviewing && 'rounded-field bg-accent px-1.5 text-primary']}>{south} h</strong>
+    </span>
+  </div>
+  <div class="flex items-center justify-between border-t border-base-300 pt-4 font-semibold @sm:pt-5">
+    <span>Total hours</span>
+    <span class="text-2xl leading-none tracking-tight @sm:text-3xl">{north + south} h</span>
+  </div>
+</div>
+<div class="flex items-center gap-2 rounded-b-box bg-base-200 px-4 py-3 text-xs font-semibold text-primary @sm:px-7 @sm:py-4 @sm:text-sm">
+  {reviewing ? <Clock size={16} /> : <Check size={16} stroke-width={3} />}
+  {['Hours approved', 'Correction needs review', 'Approved for export'][scene]}
+</div>

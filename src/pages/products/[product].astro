@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import Label from '../../components/Label.astro';
 import Backdrop from '../../components/Backdrop.astro';
 import ProductStage from '../../components/ProductStage.astro';
+import askAllison from '../../assets/products/ask-allison.png';
 import { products, softwareEnquiry, type Product } from '../../data/products';
 
 export function getStaticPaths() {
@@ -18,7 +19,7 @@ const clinic = product.slug === 'allison-health';
 <Layout title={product.name} description={product.credit}
   socialImage={'/social/' + product.slug + '.png'}
   ctaHref={softwareEnquiry} ctaText="Discuss a software project"
-  ctaHeading={clinic ? 'Where does your team lose track of a task?' : 'What does your team have to check twice?'}>
+  ctaHeading={clinic ? 'What does your team still track in spreadsheets?' : 'What does your team have to check twice?'}>
   <article>
     <header data-theme="carbon" class="relative isolate bg-neutral text-neutral-content">
       <Backdrop />
@@ -93,6 +94,22 @@ const clinic = product.slug === 'allison-health';
           )}
         </div>
       </div>
+      {clinic && (
+        <section aria-labelledby="ask-allison" class="mt-12 grid items-center gap-7 border-t border-base-300 pt-12 md:mt-20 md:pt-20 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+          <div>
+            <Label>Ask Allison</Label>
+            <h3 id="ask-allison" class="mt-5 text-4xl leading-tight font-semibold tracking-tight lg:text-5xl">What’s due soon?</h3>
+            <p class="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-base-content/80">Ask Allison answers common questions about staff credentials, open shifts and equipment service. It only shows records the person asking can access.</p>
+            <p class="mt-4 max-w-xl text-lg leading-relaxed text-pretty text-base-content/80">At Cedar Diagnostics, our fictional clinic, Jamie’s certificate is due on December 27. The manager can open the requirement and preview a reminder right from the result.</p>
+          </div>
+          <figure class="min-w-0">
+            <a href={askAllison.src} class="group block rounded-box outline-offset-4">
+              <img src={askAllison.src} width={askAllison.width} height={askAllison.height} loading="lazy" alt="Ask Allison lists three upcoming tasks with due dates and reminder previews for the North site." class="h-auto w-full rounded-box border border-base-300 object-contain" />
+              <span class="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold group-hover:underline">View full screenshot <ArrowUpRight size={18} class="text-secondary" aria-hidden="true" /></span>
+            </a>
+          </figure>
+        </section>
+      )}
       <nav aria-label="Explore more" class="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-base-300 pt-6 font-semibold md:mt-20 md:text-lg">
         <a class="link py-2 underline-offset-4" href="/web-app-development">Explore custom web apps</a>
         <a class="inline-flex items-center gap-3 py-2 hover:underline" href={'/products/' + next.slug}>
